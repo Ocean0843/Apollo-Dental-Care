@@ -1,0 +1,6 @@
+{
+  "name": "Appolo Dental Care",
+  "description": "Calm editorial dental clinic website for Appolo Dental Care in Andheri West, Mumbai featuring a symptom guide, 5 dedicated treatment pages, and in-site appointment booking.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

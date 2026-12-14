@@ -236,16 +236,16 @@
 
   <!-- Sticky Top Header (h-16) -->
   <header class="sticky top-0 z-40 h-16 bg-[#FAF9F6] border-b border-[#E7E5E4]">
-    <div class="max-w-[1380px] mx-auto px-3 sm:px-6 h-full flex items-center justify-between gap-2 sm:gap-6">
+    <div class="max-w-[1380px] mx-auto px-2.5 sm:px-6 h-full flex items-center justify-between gap-1.5 sm:gap-6">
       <!-- Left: Mobile Drawer Toggle + Brand Wordmark -->
-      <div class="flex items-center gap-1.5 sm:gap-3 min-w-0">
+      <div class="flex items-center gap-1 sm:gap-3 min-w-0">
         <button
           type="button"
           id="mobile-menu-toggle"
           aria-label="Open navigation menu"
           aria-expanded="false"
           aria-controls="mobile-drawer"
-          class="lg:hidden inline-flex items-center justify-center w-11 h-11 -ml-1 rounded-lg text-[#1E293B] hover:bg-[#F3F1EC] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F766E]/40 transition-colors shrink-0"
+          class="lg:hidden inline-flex items-center justify-center w-11 h-11 -ml-1.5 rounded-lg text-[#1E293B] hover:bg-[#F3F1EC] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F766E]/40 transition-colors shrink-0"
         >
           <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
             <line x1="4" y1="7" x2="20" y2="7" />
@@ -254,26 +254,36 @@
           </svg>
         </button>
 
-        <a href="#home" data-route="home" class="inline-flex items-center gap-2 min-h-[44px] py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F766E]/40 rounded-md min-w-0">
+        <a href="#home" data-route="home" class="inline-flex items-center gap-1.5 sm:gap-2 min-h-[44px] py-1 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F766E]/40 rounded-md">
           <!-- Minimal Tooth & Cross Clinical Mark -->
           <svg class="w-5 h-5 sm:w-6 sm:h-6 text-[#0F766E] shrink-0" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M9.5 4.5C7 4.5 5 6.6 5 9.6c0 2.8 1.2 4.7 1.8 7.5.5 2.4 1 6.4 2.8 6.4 1.2 0 1.8-2.2 2.4-4.2.4-1.3 1-2 2-2s1.6.7 2 2c.6 2 1.2 4.2 2.4 4.2 1.8 0 2.3-4 2.8-6.4.6-2.8 1.8-4.7 1.8-7.5 0-3-2-5.1-4.5-5.1-1.7 0-3 .8-4.5.8s-2.8-.8-4.5-.8Z" />
             <line x1="14" y1="9" x2="14" y2="13.5" />
             <line x1="11.75" y1="11.25" x2="16.25" y2="11.25" />
           </svg>
-          <span class="text-[13px] sm:text-base font-semibold tracking-tight text-[#1E293B] leading-[1.15] sm:whitespace-nowrap">
-            Apollo <span class="whitespace-nowrap">Dental Care</span>
+          <span class="text-[12.5px] sm:text-base font-semibold tracking-tight text-[#1E293B] whitespace-nowrap">
+            Apollo Dental Care
           </span>
         </a>
       </div>
 
-      <!-- Right: Tappable Phone Link + Primary Book Appointment CTA -->
-      <div class="flex items-center gap-1.5 sm:gap-3 shrink-0">
+      <!-- Right: Mobile Phone Icon + Desktop Tappable Phone Link + Primary Book Appointment CTA -->
+      <div class="flex items-center gap-1 sm:gap-3 shrink-0">
         <a
           href="tel:+919999999999"
-          class="inline-flex items-center gap-1.5 min-h-[44px] px-1.5 sm:px-2.5 text-xs sm:text-sm font-medium text-[#1E293B] hover:text-[#0F766E] whitespace-nowrap tabular-nums rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F766E]/40"
+          aria-label="Call Apollo Dental Care at +91 99999 99999"
+          class="inline-flex sm:hidden items-center justify-center w-11 h-11 rounded-lg border border-[#E7E5E4] bg-[#FFFFFF] text-[#0F766E] hover:bg-[#F3F1EC] shrink-0 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F766E]/40"
         >
-          <svg class="hidden sm:inline-block w-4 h-4 text-[#0F766E] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
+          </svg>
+        </a>
+
+        <a
+          href="tel:+919999999999"
+          class="hidden sm:inline-flex items-center gap-1.5 min-h-[44px] px-2.5 text-sm font-medium text-[#1E293B] hover:text-[#0F766E] whitespace-nowrap tabular-nums rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F766E]/40"
+        >
+          <svg class="w-4 h-4 text-[#0F766E] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
           </svg>
           <span>+91 99999 99999</span>
@@ -282,7 +292,7 @@
         <button
           type="button"
           data-open-booking
-          class="inline-flex items-center justify-center min-h-[44px] px-3 sm:px-4 bg-[#0F766E] hover:bg-[#115E59] text-white text-xs sm:text-sm font-medium rounded-lg whitespace-nowrap shrink-0 shadow-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F766E]/50"
+          class="inline-flex items-center justify-center min-h-[44px] px-2.5 sm:px-4 bg-[#0F766E] hover:bg-[#115E59] text-white text-[11.5px] sm:text-sm font-medium rounded-lg whitespace-nowrap shrink-0 shadow-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F766E]/50"
         >
           Book Appointment
         </button>
@@ -458,29 +468,31 @@
                 </div>
               </div>
 
-              <!-- Right Column: Verified Hero Editorial Photo (LCP prioritized) + Dynamic Availability Overlay -->
+              <!-- Right Column: Verified Hero Editorial Photo (LCP prioritized) + Dynamic Availability Card -->
               <div class="lg:col-span-5">
-                <div class="relative aspect-[4/3] w-full rounded-2xl overflow-hidden border border-[#E7E5E4] bg-[#F3F1EC] shadow-sm">
-                  <img
-                    src="https://images.pexels.com/photos/6627476/pexels-photo-6627476.jpeg?auto=compress&cs=tinysrgb&w=1200"
-                    alt="Smiling patient sitting comfortably in a bright, modern dental treatment chair at Apollo Dental Care"
-                    fetchpriority="high"
-                    decoding="async"
-                    referrerpolicy="no-referrer"
-                    data-fallback-photo="hero"
-                    class="w-full h-full object-cover object-center"
-                  />
-                  <!-- Sage-tinted SVG Fallback (hidden unless img errors) -->
-                  <div class="photo-fallback hidden absolute inset-0 bg-[#F3F1EC] flex flex-col items-center justify-center p-6 text-center">
-                    <svg class="w-12 h-12 text-[#0F766E] mb-3" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      <path d="M9.5 4.5C7 4.5 5 6.6 5 9.6c0 2.8 1.2 4.7 1.8 7.5.5 2.4 1 6.4 2.8 6.4 1.2 0 1.8-2.2 2.4-4.2.4-1.3 1-2 2-2s1.6.7 2 2c.6 2 1.2 4.2 2.4 4.2 1.8 0 2.3-4 2.8-6.4.6-2.8 1.8-4.7 1.8-7.5 0-3-2-5.1-4.5-5.1-1.7 0-3 .8-4.5.8s-2.8-.8-4.5-.8Z" />
-                    </svg>
-                    <p class="text-sm font-semibold text-[#1E293B]">Apollo Dental Care</p>
-                    <p class="text-xs text-[#475569]">Calm, gentle dentistry in Andheri West</p>
+                <div class="relative">
+                  <div class="relative aspect-[4/3] w-full rounded-2xl overflow-hidden border border-[#E7E5E4] bg-[#F3F1EC] shadow-sm">
+                    <img
+                      src="https://images.pexels.com/photos/6627476/pexels-photo-6627476.jpeg?auto=compress&cs=tinysrgb&w=1200"
+                      alt="Smiling patient sitting comfortably in a bright, modern dental treatment chair at Apollo Dental Care"
+                      fetchpriority="high"
+                      decoding="async"
+                      referrerpolicy="no-referrer"
+                      data-fallback-photo="hero"
+                      class="w-full h-full object-cover object-center"
+                    />
+                    <!-- Sage-tinted SVG Fallback (hidden unless img errors) -->
+                    <div class="photo-fallback hidden absolute inset-0 bg-[#F3F1EC] flex flex-col items-center justify-center p-6 text-center">
+                      <svg class="w-12 h-12 text-[#0F766E] mb-3" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M9.5 4.5C7 4.5 5 6.6 5 9.6c0 2.8 1.2 4.7 1.8 7.5.5 2.4 1 6.4 2.8 6.4 1.2 0 1.8-2.2 2.4-4.2.4-1.3 1-2 2-2s1.6.7 2 2c.6 2 1.2 4.2 2.4 4.2 1.8 0 2.3-4 2.8-6.4.6-2.8 1.8-4.7 1.8-7.5 0-3-2-5.1-4.5-5.1-1.7 0-3 .8-4.5.8s-2.8-.8-4.5-.8Z" />
+                      </svg>
+                      <p class="text-sm font-semibold text-[#1E293B]">Apollo Dental Care</p>
+                      <p class="text-xs text-[#475569]">Calm, gentle dentistry in Andheri West</p>
+                    </div>
                   </div>
 
-                  <!-- Anchored Clinic Availability Card Overlay (skipping Sundays) -->
-                  <div class="absolute bottom-3 left-3 right-3 sm:bottom-4 sm:left-4 sm:right-4 bg-[#FFFFFF] border border-[#E7E5E4] rounded-xl px-4 py-3 shadow-sm flex items-center justify-between gap-3">
+                  <!-- Anchored Clinic Availability Card (below photo on mobile, overlaid bottom on sm+) -->
+                  <div class="mt-3 sm:mt-0 sm:absolute sm:bottom-4 sm:left-4 sm:right-4 bg-[#FFFFFF] border border-[#E7E5E4] rounded-xl px-4 py-3 shadow-sm flex items-center justify-between gap-3">
                     <div class="min-w-0">
                       <p id="hero-availability-label" class="text-xs font-semibold text-[#0F766E] truncate tabular-nums">Next Available Today · 2 PM &amp; 5 PM</p>
                       <p class="text-xs sm:text-sm font-medium text-[#1E293B] truncate">Veera Desai Rd · Andheri West</p>
@@ -1004,7 +1016,7 @@
         <section id="standards" class="scroll-mt-20 py-16 lg:py-24 bg-[#0D2B27] text-[#FAF9F6] border-b border-[#18443E] reveal-section">
           <div class="max-w-5xl mx-auto px-4 sm:px-8 lg:px-12">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center mb-10 sm:mb-12">
-              <div class="lg:col-span-5">
+              <div class="lg:col-span-6">
                 <p class="text-xs font-semibold tracking-wide text-[#5EEAD4] mb-2">Clinic Standards</p>
                 <h2 class="font-display text-3xl sm:text-5xl leading-[1.1] text-[#FAF9F6] mb-3">
                   Quiet hygiene and clinical clarity
@@ -1014,57 +1026,25 @@
                 </p>
               </div>
 
-              <!-- Verified 2-Image Clinical Hygiene & Operatory Pair -->
-              <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div class="rounded-2xl overflow-hidden border border-[#1E4D47] bg-[#123833] shadow-sm">
-                  <div class="relative aspect-[4/3] w-full bg-[#123833]">
-                    <img
-                      src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/Dental_chair_in_a_dentist_clinic.jpg/1280px-Dental_chair_in_a_dentist_clinic.jpg"
-                      alt="Clean, sunlit modern dental treatment room at Apollo Dental Care with sanitized chair and digital equipment"
-                      loading="lazy"
-                      decoding="async"
-                      referrerpolicy="no-referrer"
-                      data-fallback-photo="clinic"
-                      class="w-full h-full object-cover object-center"
-                    />
-                    <div class="photo-fallback hidden absolute inset-0 bg-[#123833] flex flex-col items-center justify-center p-5 text-center">
-                      <svg class="w-10 h-10 text-[#5EEAD4] mb-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <path d="M12 3l7 3v5c0 4.8-3 9-7 10-4-1-7-5.2-7-10V6l7-3z" />
-                        <path d="M9.5 12.2l1.8 1.8 3.5-3.8" />
-                      </svg>
-                      <p class="text-sm font-semibold text-[#FAF9F6]">Sunlit Sanitized Operatory</p>
-                      <p class="text-xs text-[#CBD5E1]">Andheri West, Mumbai</p>
-                    </div>
-                  </div>
-                  <div class="px-4 py-2.5 border-t border-[#1E4D47] flex items-center justify-between gap-2 text-xs text-[#CBD5E1]">
-                    <span class="truncate">Sanitized private operatory</span>
-                    <span class="text-[#5EEAD4] font-medium whitespace-nowrap">Low-noise suite</span>
-                  </div>
-                </div>
-
-                <div class="rounded-2xl overflow-hidden border border-[#1E4D47] bg-[#123833] shadow-sm">
-                  <div class="relative aspect-[4/3] w-full bg-[#123833]">
-                    <img
-                      src="https://images.pexels.com/photos/7750893/pexels-photo-7750893.jpeg?auto=compress&cs=tinysrgb&w=1200"
-                      alt="Autoclaved stainless dental instruments neatly organized inside a sterile green surgical cassette"
-                      loading="lazy"
-                      decoding="async"
-                      referrerpolicy="no-referrer"
-                      data-fallback-photo="sterile"
-                      class="w-full h-full object-cover object-center"
-                    />
-                    <div class="photo-fallback hidden absolute inset-0 bg-[#123833] flex flex-col items-center justify-center p-5 text-center">
-                      <svg class="w-10 h-10 text-[#5EEAD4] mb-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <path d="M12 3l7 3v5c0 4.8-3 9-7 10-4-1-7-5.2-7-10V6l7-3z" />
-                        <path d="M9.5 12.2l1.8 1.8 3.5-3.8" />
-                      </svg>
-                      <p class="text-sm font-semibold text-[#FAF9F6]">Class-B Autoclave Protocol</p>
-                      <p class="text-xs text-[#CBD5E1]">Freshly opened sterile cassettes</p>
-                    </div>
-                  </div>
-                  <div class="px-4 py-2.5 border-t border-[#1E4D47] flex items-center justify-between gap-2 text-xs text-[#CBD5E1]">
-                    <span class="truncate">Autoclaved sterile cassettes</span>
-                    <span class="text-[#5EEAD4] font-medium whitespace-nowrap">4-step check</span>
+              <!-- Verified Modern Dental Clinic Interior Photo -->
+              <div class="lg:col-span-6">
+                <div class="relative aspect-[16/10] w-full rounded-2xl overflow-hidden border border-[#1E4D47] bg-[#123833] shadow-sm">
+                  <img
+                    src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1200&q=80"
+                    alt="Clean, sunlit modern dental clinic interior and sterilization suite at Apollo Dental Care"
+                    loading="lazy"
+                    decoding="async"
+                    referrerpolicy="no-referrer"
+                    data-fallback-photo="clinic"
+                    class="w-full h-full object-cover object-center"
+                  />
+                  <div class="photo-fallback hidden absolute inset-0 bg-[#123833] flex flex-col items-center justify-center p-6 text-center">
+                    <svg class="w-12 h-12 text-[#5EEAD4] mb-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M12 3l7 3v5c0 4.8-3 9-7 10-4-1-7-5.2-7-10V6l7-3z" />
+                      <path d="M9.5 12.2l1.8 1.8 3.5-3.8" />
+                    </svg>
+                    <p class="text-sm font-semibold text-[#FAF9F6]">Class-B Sterile Operatory</p>
+                    <p class="text-xs text-[#CBD5E1]">Andheri West, Mumbai</p>
                   </div>
                 </div>
               </div>
@@ -2272,9 +2252,15 @@
           selectTreatment: function (treatmentName) {
             if (isConfirmedState) {
               resetFormState(treatmentName);
-            } else if (treatmentName && TREATMENT_OPTIONS.indexOf(treatmentName) !== -1) {
-              treatmentSelect.value = treatmentName;
+            } else {
+              setError(dateInput, dateError, '');
+              setError(null, slotError, '');
+              setError(nameInput, nameError, '');
+              setError(mobileInput, mobileError, '');
               dateInput.min = getTodayLocalISO();
+              if (treatmentName && TREATMENT_OPTIONS.indexOf(treatmentName) !== -1) {
+                treatmentSelect.value = treatmentName;
+              }
             }
           },
           focusFirst: function () {
@@ -2315,11 +2301,20 @@
         }
       }
 
-      function openBookingModal(preselectTreatment) {
+      function openBookingModal(presetTreatment) {
         lastFocusedBeforeModal = document.activeElement;
         if (bookingInstances.modal) {
-          if (preselectTreatment) {
-            bookingInstances.modal.selectTreatment(preselectTreatment);
+          if (presetTreatment) {
+            if (bookingInstances.modal.isConfirmed()) {
+              bookingInstances.modal.reset(presetTreatment);
+            } else {
+              bookingInstances.modal.selectTreatment(presetTreatment);
+            }
+            var modalTreatmentSelect = document.getElementById('modal-treatment');
+            if (modalTreatmentSelect && TREATMENT_OPTIONS.indexOf(presetTreatment) !== -1) {
+              modalTreatmentSelect.value = presetTreatment;
+              modalTreatmentSelect.dispatchEvent(new Event('change', { bubbles: true }));
+            }
           } else if (!bookingInstances.modal.isConfirmed()) {
             bookingInstances.modal.reset();
           }
@@ -2584,7 +2579,7 @@
         var bookBtns = treatmentViewContent.querySelectorAll('[data-book-treatment]');
         bookBtns.forEach(function (btn) {
           btn.addEventListener('click', function () {
-            openBookingModal(btn.getAttribute('data-book-treatment'));
+            openBookingModal(btn.getAttribute('data-book-treatment') || data.optionValue);
           });
         });
       }

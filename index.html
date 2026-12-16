@@ -169,7 +169,7 @@
       opacity: 0.65;
     }
 
-    /* Lightweight 12px IntersectionObserver scroll-reveal */
+    /* Lightweight 12px IntersectionObserver scroll-reveal + calm card stagger */
     .reveal-section {
       opacity: 0;
       transform: translateY(12px);
@@ -179,18 +179,42 @@
       opacity: 1;
       transform: translateY(0);
     }
+    .reveal-stagger {
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 240ms cubic-bezier(0.16, 1, 0.3, 1), transform 240ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal-section.is-revealed .reveal-stagger {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-section.is-revealed .stagger-1 { transition-delay: 40ms; }
+    .reveal-section.is-revealed .stagger-2 { transition-delay: 95ms; }
+    .reveal-section.is-revealed .stagger-3 { transition-delay: 150ms; }
+
+    /* Interactive before/after clinical case slider (compositor clip-path only) */
+    .case-before-layer {
+      clip-path: inset(0 calc(100% - var(--slider-pos, 52%)) 0 0);
+    }
+    .case-divider {
+      left: var(--slider-pos, 52%);
+      transform: translateX(-50%);
+    }
 
     @media (prefers-reduced-motion: reduce) {
       .faq-chevron,
       .drawer-panel,
       .treatment-card,
-      .reveal-section {
+      .reveal-section,
+      .reveal-stagger {
         transition: none !important;
+        transition-delay: 0ms !important;
       }
       .treatment-card:hover {
         transform: none !important;
       }
-      .reveal-section {
+      .reveal-section,
+      .reveal-stagger {
         opacity: 1 !important;
         transform: none !important;
       }
@@ -220,7 +244,8 @@
         border: 1px solid #E7E5E4 !important;
         box-shadow: none !important;
       }
-      .reveal-section {
+      .reveal-section,
+      .reveal-stagger {
         opacity: 1 !important;
         transform: none !important;
       }
@@ -355,6 +380,9 @@
         <a href="#first-visit" data-nav-target="first-visit" class="nav-link flex items-center min-h-[44px] px-3 rounded-lg text-sm text-[#475569] hover:text-[#1E293B] hover:bg-[#F3F1EC] transition-colors">
           First Visit
         </a>
+        <a href="#cases" data-nav-target="cases" class="nav-link flex items-center min-h-[44px] px-3 rounded-lg text-sm text-[#475569] hover:text-[#1E293B] hover:bg-[#F3F1EC] transition-colors">
+          Patient Cases
+        </a>
         <a href="#standards" data-nav-target="standards" class="nav-link flex items-center min-h-[44px] px-3 rounded-lg text-sm text-[#475569] hover:text-[#1E293B] hover:bg-[#F3F1EC] transition-colors">
           Clinic Standards
         </a>
@@ -405,6 +433,9 @@
         </div>
         <a href="#first-visit" data-nav-target="first-visit" class="nav-link flex items-center min-h-[44px] px-3 rounded-lg text-sm transition-colors">
           First Visit
+        </a>
+        <a href="#cases" data-nav-target="cases" class="nav-link flex items-center min-h-[44px] px-3 rounded-lg text-sm transition-colors">
+          Patient Cases
         </a>
         <a href="#standards" data-nav-target="standards" class="nav-link flex items-center min-h-[44px] px-3 rounded-lg text-sm transition-colors">
           Clinic Standards
@@ -908,7 +939,7 @@
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
               <!-- Step 1 -->
-              <div class="bg-[#FFFFFF] border border-[#E7E5E4] rounded-2xl p-6 sm:p-7 shadow-sm">
+              <div class="reveal-stagger stagger-1 bg-[#FFFFFF] border border-[#E7E5E4] rounded-2xl p-6 sm:p-7 shadow-sm">
                 <div class="flex items-center gap-3 mb-5">
                   <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-[#F3F1EC] border border-[#E7E5E4] text-xs font-semibold text-[#0F766E] tabular-nums">
                     01
@@ -924,7 +955,7 @@
               </div>
 
               <!-- Step 2 -->
-              <div class="bg-[#FFFFFF] border border-[#E7E5E4] rounded-2xl p-6 sm:p-7 shadow-sm">
+              <div class="reveal-stagger stagger-2 bg-[#FFFFFF] border border-[#E7E5E4] rounded-2xl p-6 sm:p-7 shadow-sm">
                 <div class="flex items-center gap-3 mb-5">
                   <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-[#F3F1EC] border border-[#E7E5E4] text-xs font-semibold text-[#0F766E] tabular-nums">
                     02
@@ -940,7 +971,7 @@
               </div>
 
               <!-- Step 3 -->
-              <div class="bg-[#FFFFFF] border border-[#E7E5E4] rounded-2xl p-6 sm:p-7 shadow-sm">
+              <div class="reveal-stagger stagger-3 bg-[#FFFFFF] border border-[#E7E5E4] rounded-2xl p-6 sm:p-7 shadow-sm">
                 <div class="flex items-center gap-3 mb-5">
                   <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-[#F3F1EC] border border-[#E7E5E4] text-xs font-semibold text-[#0F766E] tabular-nums">
                     03
@@ -989,7 +1020,7 @@
               <!-- Credentials & Patient-First Philosophy -->
               <div class="md:col-span-8">
                 <p class="text-xs font-semibold tracking-wide text-[#0F766E] mb-2">
-                  Lead Dental Surgeon (BDS, MDS)
+                  Lead Dental Surgeon · BDS, MDS · MSDC Reg. A-24819 (Demo)
                 </p>
                 <h2 class="font-display text-3xl sm:text-5xl leading-[1.12] text-[#1E293B] mb-2">
                   Dr. Ananya Nair
@@ -1000,15 +1031,294 @@
                 <blockquote class="pt-5 border-t border-[#E7E5E4] text-base sm:text-[17px] leading-[1.65] text-[#1E293B]">
                   “Most dental anxiety comes from not knowing what is happening next. My focus is saving natural teeth gently, walking you through your digital X-rays on-screen, and giving you time to ask every question before we begin.”
                 </blockquote>
-                <div class="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs sm:text-sm text-[#475569]">
+                <div class="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs sm:text-sm text-[#475569]">
                   <span>Unrushed 1-on-1 consultations</span>
                   <span aria-hidden="true">·</span>
                   <span>Digital X-ray screen walkthroughs</span>
                   <span aria-hidden="true">·</span>
-                  <span>Conservative tooth preservation</span>
+                  <span>UPI, Cards &amp; 0% EMI accepted</span>
                 </div>
               </div>
             </div>
+          </div>
+        </section>
+
+        <!-- 4B. Interactive Clinical Outcome Preview & Anonymized Case Notes (#cases) -->
+        <section id="cases" class="scroll-mt-20 py-16 lg:py-24 bg-[#F3F1EC] border-b border-[#E7E5E4] reveal-section">
+          <div class="max-w-5xl mx-auto px-4 sm:px-8 lg:px-12">
+            <div class="max-w-2xl mb-8 sm:mb-10">
+              <p class="text-xs font-semibold tracking-wide text-[#0F766E] mb-2">Patient Cases</p>
+              <h2 class="font-display text-3xl sm:text-5xl leading-[1.1] text-[#1E293B] mb-3">
+                How planned care solves everyday problems
+              </h2>
+              <p class="text-base sm:text-[17px] leading-[1.6] text-[#475569]">
+                Drag the comparison slider to inspect how conservative dentistry approaches chipped edges, spacing, and deep tooth pain before we begin.
+              </p>
+            </div>
+
+            <!-- Interactive Restorative Case Slider Card -->
+            <div class="bg-[#FFFFFF] border border-[#E7E5E4] rounded-2xl p-5 sm:p-8 shadow-sm mb-8">
+              <!-- Scenario Selector Tabs -->
+              <div class="flex flex-wrap gap-2 pb-5 border-b border-[#E7E5E4]" role="group" aria-label="Select clinical comparison scenario">
+                <button
+                  type="button"
+                  data-case-id="veneers"
+                  aria-pressed="true"
+                  class="case-tab-btn min-h-[44px] px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium bg-[#0F766E] text-white border border-[#0F766E] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F766E]/40"
+                >
+                  Edge Repair &amp; Shade Lift
+                </button>
+                <button
+                  type="button"
+                  data-case-id="aligners"
+                  aria-pressed="false"
+                  class="case-tab-btn min-h-[44px] px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium bg-[#FAF9F6] text-[#1E293B] border border-[#E7E5E4] hover:border-[#0F766E] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F766E]/40"
+                >
+                  Aligner Gap Closure
+                </button>
+                <button
+                  type="button"
+                  data-case-id="rct"
+                  aria-pressed="false"
+                  class="case-tab-btn min-h-[44px] px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium bg-[#FAF9F6] text-[#1E293B] border border-[#E7E5E4] hover:border-[#0F766E] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F766E]/40"
+                >
+                  Molar Preservation
+                </button>
+              </div>
+
+              <!-- Interactive Split Stage -->
+              <div class="mt-5 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                <div class="lg:col-span-7">
+                  <div
+                    id="case-comparison-stage"
+                    style="--slider-pos: 52%;"
+                    class="relative aspect-[16/10] w-full rounded-xl overflow-hidden border border-[#E7E5E4] bg-[#FAF9F6] select-none touch-pan-y cursor-ew-resize"
+                  >
+                    <!-- AFTER Layer (Full width base) -->
+                    <div class="absolute inset-0 bg-[#FFFFFF] flex items-center justify-center p-4 sm:p-6">
+                      <!-- Scenario 1 After: Symmetrical Restored Front Incisors -->
+                      <svg data-case-svg="veneers" data-side="after" class="w-full h-full max-w-[520px]" viewBox="0 0 520 300" fill="none" aria-hidden="true">
+                        <path d="M55 82c115-26 295-26 410 0" stroke="#E2E8F0" stroke-width="2" stroke-dasharray="4 4" />
+                        <path d="M65 82c120-18 270-18 390 0v28c-60-12-330-12-390 0V82Z" fill="#FDE8E8" fill-opacity="0.7" />
+                        <!-- 4 Uniform Natural Ivory Teeth -->
+                        <path d="M122 96c0-10 8-16 26-16s28 6 28 16l-3 94c0 12-9 18-24 18s-24-6-24-18l-3-94Z" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.6" />
+                        <path d="M182 92c0-12 10-18 36-18s38 6 38 18l-4 114c0 14-12 20-34 20s-32-6-32-20l-4-114Z" fill="#FFFFFF" stroke="#0F766E" stroke-width="2" />
+                        <path d="M264 92c0-12 10-18 38-18s36 6 36 18l-4 114c0 14-10 20-32 20s-34-6-34-20l-4-114Z" fill="#FFFFFF" stroke="#0F766E" stroke-width="2" />
+                        <path d="M344 96c0-10 10-16 28-16s26 6 26 16l-3 94c0 12-9 18-24 18s-24-6-24-18l-3-94Z" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.6" />
+                        <!-- Subtle natural enamel sheen -->
+                        <path d="M198 112v62M280 112v62" stroke="#5EEAD4" stroke-width="2.5" stroke-linecap="round" opacity="0.6" />
+                        <path d="M186 226h148" stroke="#0F766E" stroke-width="1.5" stroke-dasharray="3 3" />
+                      </svg>
+
+                      <!-- Scenario 2 After: Closed Midline Gap + Slim Aligner Outline -->
+                      <svg data-case-svg="aligners" data-side="after" class="hidden w-full h-full max-w-[520px]" viewBox="0 0 520 300" fill="none" aria-hidden="true">
+                        <path d="M80 218c65-115 295-115 360 0" stroke="#5EEAD4" stroke-width="3" stroke-linecap="round" opacity="0.45" />
+                        <!-- Aligned symmetrical crowns (no diastema) -->
+                        <rect x="112" y="138" width="44" height="62" rx="16" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.6" />
+                        <rect x="160" y="116" width="48" height="76" rx="18" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.6" />
+                        <rect x="212" y="102" width="46" height="86" rx="16" fill="#FFFFFF" stroke="#0F766E" stroke-width="2" />
+                        <rect x="262" y="102" width="46" height="86" rx="16" fill="#FFFFFF" stroke="#0F766E" stroke-width="2" />
+                        <rect x="312" y="116" width="48" height="76" rx="18" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.6" />
+                        <rect x="364" y="138" width="44" height="62" rx="16" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.6" />
+                        <!-- Clear Aligner Tray Contour -->
+                        <path d="M104 148c32-48 280-48 312 0v48c-32-24-280-24-312 0v-48Z" fill="#0F766E" fill-opacity="0.06" stroke="#0F766E" stroke-width="1.75" />
+                      </svg>
+
+                      <!-- Scenario 3 After: Sealed Root Canals + Protective Crown -->
+                      <svg data-case-svg="rct" data-side="after" class="hidden w-full h-full max-w-[520px]" viewBox="0 0 520 300" fill="none" aria-hidden="true">
+                        <!-- Protective Ceramic Crown Cap -->
+                        <path d="M196 90c0-26 24-34 64-34s64 8 64 34v36H196V90Z" fill="#FFFFFF" stroke="#0F766E" stroke-width="2.2" />
+                        <!-- Root Body -->
+                        <path d="M196 126h128l-14 54c-4 18-10 56-24 64-10 6-18-32-26-52-8 20-16 58-26 52-14-8-20-46-24-64l-14-54Z" fill="#FAF9F6" stroke="#64748B" stroke-width="1.8" />
+                        <!-- Sealed Disinfected Canals -->
+                        <path d="M242 126c-4 32-8 66-12 96M278 126c4 32 8 66 12 96" stroke="#0F766E" stroke-width="4" stroke-linecap="round" />
+                        <rect x="234" y="106" width="52" height="20" rx="6" fill="#0F766E" fill-opacity="0.16" stroke="#0F766E" stroke-width="1.5" />
+                      </svg>
+                    </div>
+
+                    <!-- BEFORE Layer (Clipped from Left to --slider-pos) -->
+                    <div class="case-before-layer absolute inset-0 bg-[#F3F1EC] flex items-center justify-center p-4 sm:p-6">
+                      <!-- Scenario 1 Before: Chipped Right Central Incisor & Warm Stained Enamel -->
+                      <svg data-case-svg="veneers" data-side="before" class="w-full h-full max-w-[520px]" viewBox="0 0 520 300" fill="none" aria-hidden="true">
+                        <path d="M55 82c115-26 295-26 410 0" stroke="#CBD5E1" stroke-width="2" stroke-dasharray="4 4" />
+                        <path d="M65 82c120-18 270-18 390 0v28c-60-12-330-12-390 0V82Z" fill="#FDE8E8" fill-opacity="0.7" />
+                        <!-- Warm Stained Teeth + Chipped Edge on Left Central -->
+                        <path d="M122 96c0-10 8-16 26-16s28 6 28 16l-3 94c0 12-9 18-24 18s-24-6-24-18l-3-94Z" fill="#FEF3C7" stroke="#94A3B8" stroke-width="1.6" />
+                        <path d="M182 92c0-12 10-18 36-18s38 6 38 18l-4 92-18 14-16-6-16 14-16-4-4-110Z" fill="#FEF3C7" stroke="#B45309" stroke-width="2" />
+                        <path d="M264 92c0-12 10-18 38-18s36 6 36 18l-4 114c0 14-10 20-32 20s-34-6-34-20l-4-114Z" fill="#FEF3C7" stroke="#94A3B8" stroke-width="1.6" />
+                        <path d="M344 96c0-10 10-16 28-16s26 6 26 16l-3 94c0 12-9 18-24 18s-24-6-24-18l-3-94Z" fill="#FEF3C7" stroke="#94A3B8" stroke-width="1.6" />
+                        <!-- Highlight Chip Area -->
+                        <circle cx="218" cy="196" r="18" stroke="#B45309" stroke-width="1.5" stroke-dasharray="3 3" />
+                      </svg>
+
+                      <!-- Scenario 2 Before: Midline Diastema Gap & Lateral Rotation -->
+                      <svg data-case-svg="aligners" data-side="before" class="hidden w-full h-full max-w-[520px]" viewBox="0 0 520 300" fill="none" aria-hidden="true">
+                        <path d="M80 218c65-115 295-115 360 0" stroke="#CBD5E1" stroke-width="2" stroke-dasharray="4 4" />
+                        <rect x="104" y="142" width="42" height="60" rx="15" transform="rotate(-7 125 172)" fill="#FFFBEB" stroke="#94A3B8" stroke-width="1.6" />
+                        <rect x="152" y="120" width="46" height="74" rx="16" transform="rotate(6 175 157)" fill="#FFFBEB" stroke="#94A3B8" stroke-width="1.6" />
+                        <rect x="200" y="102" width="45" height="86" rx="16" fill="#FFFBEB" stroke="#B45309" stroke-width="2" />
+                        <rect x="275" y="102" width="45" height="86" rx="16" fill="#FFFBEB" stroke="#B45309" stroke-width="2" />
+                        <rect x="322" y="120" width="46" height="74" rx="16" transform="rotate(-6 345 157)" fill="#FFFBEB" stroke="#94A3B8" stroke-width="1.6" />
+                        <rect x="374" y="142" width="42" height="60" rx="15" transform="rotate(7 395 172)" fill="#FFFBEB" stroke="#94A3B8" stroke-width="1.6" />
+                        <!-- Gap Arrows -->
+                        <path d="M249 145h22" stroke="#B45309" stroke-width="2" stroke-dasharray="3 3" />
+                      </svg>
+
+                      <!-- Scenario 3 Before: Deep Carious Lesion Reaching Molar Pulp -->
+                      <svg data-case-svg="rct" data-side="before" class="hidden w-full h-full max-w-[520px]" viewBox="0 0 520 300" fill="none" aria-hidden="true">
+                        <path d="M196 90c0-26 24-34 64-34s64 8 64 34v36H196V90Z" fill="#FEF3C7" stroke="#64748B" stroke-width="1.8" />
+                        <path d="M196 126h128l-14 54c-4 18-10 56-24 64-10 6-18-32-26-52-8 20-16 58-26 52-14-8-20-46-24-64l-14-54Z" fill="#FAF9F6" stroke="#64748B" stroke-width="1.8" />
+                        <!-- Unhealthy Pulp & Deep Cavity -->
+                        <path d="M242 126c-4 32-8 66-12 96M278 126c4 32 8 66 12 96" stroke="#DC2626" stroke-width="3" stroke-linecap="round" opacity="0.7" />
+                        <path d="M272 58c-8 14-14 34-6 52h28l18-42c-10-6-24-10-40-10Z" fill="#B45309" fill-opacity="0.28" stroke="#B45309" stroke-width="2" />
+                      </svg>
+                    </div>
+
+                    <!-- Corner Stage Labels -->
+                    <span class="pointer-events-none absolute top-3 left-3 px-2.5 py-1 rounded bg-[#FFFFFF]/95 border border-[#E7E5E4] text-[11px] font-semibold text-[#1E293B]">
+                      Initial Concern
+                    </span>
+                    <span class="pointer-events-none absolute top-3 right-3 px-2.5 py-1 rounded bg-[#0F766E] text-[11px] font-semibold text-white">
+                      Completed Plan
+                    </span>
+
+                    <!-- Draggable Divider Line & Thumb Handle -->
+                    <div class="case-divider pointer-events-none absolute top-0 bottom-0 w-0.5 bg-[#0F766E]">
+                      <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-[#FFFFFF] border-2 border-[#0F766E] shadow-sm flex items-center justify-center text-[#0F766E]">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <polyline points="15 18 9 12 15 6" />
+                        </svg>
+                        <svg class="w-4 h-4 -ml-1.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <polyline points="9 18 15 12 9 6" />
+                        </svg>
+                      </div>
+                    </div>
+
+                    <!-- Accessible Range Slider Overlay for Keyboard & Touch Drag -->
+                    <input
+                      type="range"
+                      id="case-comparison-range"
+                      min="10"
+                      max="90"
+                      value="52"
+                      aria-label="Slide to compare initial dental concern with completed restorative plan"
+                      class="absolute inset-0 w-full h-full opacity-0 cursor-ew-resize z-10 m-0"
+                    />
+                  </div>
+                </div>
+
+                <!-- Right Column: Live Case Annotation Details -->
+                <div class="lg:col-span-5 space-y-4" aria-live="polite">
+                  <div>
+                    <p id="case-detail-kicker" class="text-xs font-semibold tracking-wide text-[#0F766E] mb-1 tabular-nums">
+                      Smile Design · 2 Visits (7 Days)
+                    </p>
+                    <h3 id="case-detail-title" class="font-display text-2xl sm:text-3xl leading-[1.15] text-[#1E293B]">
+                      Front Edge Repair &amp; Shade Lift
+                    </h3>
+                  </div>
+
+                  <dl class="space-y-3 text-sm pt-2 border-t border-[#E7E5E4]">
+                    <div>
+                      <dt class="text-xs font-semibold text-[#475569]">Initial Concern</dt>
+                      <dd id="case-detail-concern" class="text-[#1E293B] leading-[1.55] mt-0.5">
+                        Chipped upper front edge and uneven tea/coffee staining unresponsive to routine brushing.
+                      </dd>
+                    </div>
+                    <div>
+                      <dt class="text-xs font-semibold text-[#475569]">Conservative Approach</dt>
+                      <dd id="case-detail-approach" class="text-[#1E293B] leading-[1.55] mt-0.5">
+                        Digital shade mapping followed by gentle brightening and minimal-prep porcelain edge bonding.
+                      </dd>
+                    </div>
+                    <div>
+                      <dt class="text-xs font-semibold text-[#475569]">Result &amp; Comfort</dt>
+                      <dd id="case-detail-outcome" class="text-[#1E293B] leading-[1.55] mt-0.5">
+                        Natural tooth translucency matched to surrounding enamel—no bright-white artificial look.
+                      </dd>
+                    </div>
+                  </dl>
+
+                  <div class="pt-2">
+                    <a
+                      id="case-detail-link"
+                      href="#smile-design"
+                      class="inline-flex items-center gap-1.5 min-h-[44px] text-sm font-semibold text-[#0F766E] hover:text-[#115E59] transition-colors rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F766E]/40"
+                    >
+                      <span id="case-detail-cta">View Smile Design Details</span>
+                      <span aria-hidden="true">→</span>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Anonymized Patient Case Notes (3 Cards) -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+              <article class="reveal-stagger stagger-1 bg-[#FFFFFF] border border-[#E7E5E4] rounded-2xl p-6 shadow-sm flex flex-col justify-between">
+                <div>
+                  <p class="text-xs font-medium text-[#475569] tabular-nums mb-2">
+                    Case 01 · Lokhandwala · 1 Visit (50 mins)
+                  </p>
+                  <h3 class="font-display text-2xl leading-[1.15] text-[#1E293B] mb-2">
+                    Nighttime Molar Throb Settled Same Day
+                  </h3>
+                  <p class="text-sm leading-[1.6] text-[#475569] mb-4">
+                    <span class="font-semibold text-[#1E293B]">Concern:</span> Sharp hot-tea sensitivity keeping a 31-year-old software engineer awake.
+                    <br />
+                    <span class="font-semibold text-[#1E293B]">Care:</span> Digital RVG scan, topical numbing gel, and quiet rotary canal cleaning without rushed drilling.
+                  </p>
+                </div>
+                <a href="#root-canal" class="inline-flex items-center gap-1.5 min-h-[44px] pt-3 border-t border-[#E7E5E4] text-sm font-semibold text-[#0F766E] hover:text-[#115E59] transition-colors w-fit">
+                  <span>Explore Root Canal</span>
+                  <span aria-hidden="true">→</span>
+                </a>
+              </article>
+
+              <article class="reveal-stagger stagger-2 bg-[#FFFFFF] border border-[#E7E5E4] rounded-2xl p-6 shadow-sm flex flex-col justify-between">
+                <div>
+                  <p class="text-xs font-medium text-[#475569] tabular-nums mb-2">
+                    Case 02 · Veera Desai Rd · 9 Months
+                  </p>
+                  <h3 class="font-display text-2xl leading-[1.15] text-[#1E293B] mb-2">
+                    Front Spacing Closed Without Metal Brackets
+                  </h3>
+                  <p class="text-sm leading-[1.6] text-[#475569] mb-4">
+                    <span class="font-semibold text-[#1E293B]">Concern:</span> Midline front gap and lower crowding for a client-facing architect.
+                    <br />
+                    <span class="font-semibold text-[#1E293B]">Care:</span> 3D arch scan preview before manufacturing removable clear aligners with 6-week check-ins.
+                  </p>
+                </div>
+                <a href="#aligners" class="inline-flex items-center gap-1.5 min-h-[44px] pt-3 border-t border-[#E7E5E4] text-sm font-semibold text-[#0F766E] hover:text-[#115E59] transition-colors w-fit">
+                  <span>Explore Clear Aligners</span>
+                  <span aria-hidden="true">→</span>
+                </a>
+              </article>
+
+              <article class="reveal-stagger stagger-3 bg-[#FFFFFF] border border-[#E7E5E4] rounded-2xl p-6 shadow-sm flex flex-col justify-between">
+                <div>
+                  <p class="text-xs font-medium text-[#475569] tabular-nums mb-2">
+                    Case 03 · Versova · 1 Visit (60 mins)
+                  </p>
+                  <h3 class="font-display text-2xl leading-[1.15] text-[#1E293B] mb-2">
+                    Chipped Edge Blended Conservatively
+                  </h3>
+                  <p class="text-sm leading-[1.6] text-[#475569] mb-4">
+                    <span class="font-semibold text-[#1E293B]">Concern:</span> Small chipped front corner and stubborn coffee stains ahead of a family wedding.
+                    <br />
+                    <span class="font-semibold text-[#1E293B]">Care:</span> Ultrasonic stain polish plus no-drill nano-hybrid composite sculpting matched to natural enamel.
+                  </p>
+                </div>
+                <a href="#smile-design" class="inline-flex items-center gap-1.5 min-h-[44px] pt-3 border-t border-[#E7E5E4] text-sm font-semibold text-[#0F766E] hover:text-[#115E59] transition-colors w-fit">
+                  <span>Explore Smile Design</span>
+                  <span aria-hidden="true">→</span>
+                </a>
+              </article>
+            </div>
+
+            <p class="mt-6 text-xs leading-[1.6] text-[#475569]">
+              Clinical note: These anonymized case summaries and comparison diagrams are illustrative demo examples. Exact treatment suitability, timelines, and written ₹ estimates are confirmed only after your in-clinic exam and digital X-ray.
+            </p>
           </div>
         </section>
 
@@ -1052,7 +1362,7 @@
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
               <!-- Standard 1 -->
-              <div class="bg-[#123833] border border-[#1E4D47] rounded-2xl p-6 sm:p-7">
+              <div class="reveal-stagger stagger-1 bg-[#123833] border border-[#1E4D47] rounded-2xl p-6 sm:p-7">
                 <div class="w-10 h-10 rounded-xl bg-[#0D2B27] border border-[#1E4D47] flex items-center justify-center text-[#5EEAD4] mb-5">
                   <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <path d="M12 3l7 3v5c0 4.8-3 9-7 10-4-1-7-5.2-7-10V6l7-3z" />
@@ -1068,7 +1378,7 @@
               </div>
 
               <!-- Standard 2 -->
-              <div class="bg-[#123833] border border-[#1E4D47] rounded-2xl p-6 sm:p-7">
+              <div class="reveal-stagger stagger-2 bg-[#123833] border border-[#1E4D47] rounded-2xl p-6 sm:p-7">
                 <div class="w-10 h-10 rounded-xl bg-[#0D2B27] border border-[#1E4D47] flex items-center justify-center text-[#5EEAD4] mb-5">
                   <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <rect x="3" y="4" width="18" height="14" rx="2" />
@@ -1087,7 +1397,7 @@
               </div>
 
               <!-- Standard 3 -->
-              <div class="bg-[#123833] border border-[#1E4D47] rounded-2xl p-6 sm:p-7">
+              <div class="reveal-stagger stagger-3 bg-[#123833] border border-[#1E4D47] rounded-2xl p-6 sm:p-7">
                 <div class="w-10 h-10 rounded-xl bg-[#0D2B27] border border-[#1E4D47] flex items-center justify-center text-[#5EEAD4] mb-5">
                   <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <path d="M7 3h10a2 2 0 0 1 2 2v16l-3-2-2 2-2-2-2 2-2-2-3 2V5a2 2 0 0 1 2-2z" />
@@ -1118,9 +1428,12 @@
                 <p class="text-base leading-[1.6] text-[#475569] mb-6">
                   Pick a treatment, preferred date, and time window. Our front desk will call you during clinic hours to confirm your exact slot.
                 </p>
-                <div class="p-5 rounded-2xl bg-[#F3F1EC] border border-[#E7E5E4] space-y-1.5 text-sm text-[#475569]">
+                <div class="p-5 rounded-2xl bg-[#F3F1EC] border border-[#E7E5E4] space-y-2 text-sm text-[#475569]">
                   <p class="font-semibold text-[#1E293B]">Same-day toothache slots</p>
                   <p>In acute dental pain? Submit your request or call <a href="tel:+919999999999" class="font-medium text-[#0F766E] underline underline-offset-2 tabular-nums">+91 99999 99999</a> for priority relief slots.</p>
+                  <p class="pt-2 border-t border-[#E7E5E4] text-xs text-[#475569]">
+                    2 min walk from Azad Nagar Metro · UPI, Cards &amp; 0% EMI
+                  </p>
                 </div>
               </div>
 
@@ -1607,7 +1920,7 @@
         }
       };
 
-      var HOME_SECTION_HASHES = ['home', 'treatments', 'first-visit', 'lead-dentist', 'standards', 'book'];
+      var HOME_SECTION_HASHES = ['home', 'treatments', 'first-visit', 'lead-dentist', 'cases', 'standards', 'book'];
       var TIME_SLOTS = [
         'Morning 10 AM – 1 PM',
         'Afternoon 2 PM – 5 PM',
@@ -2000,9 +2313,67 @@
         note.className = 'text-sm text-[#475569] leading-[1.6]';
         note.textContent = 'Our front desk will call you within clinic hours to confirm your exact slot.';
 
-        // Action Buttons: Print/Save Pass + Get Clinic Directions
+        function downloadAppointmentICS(info) {
+          var dateDigits = String(info.isoDate || '').replace(/-/g, '');
+          if (!/^\d{8}$/.test(dateDigits)) return;
+
+          var startHour = '100000';
+          var endHour = '130000';
+          if (info.slot && info.slot.indexOf('Afternoon') !== -1) {
+            startHour = '140000';
+            endHour = '170000';
+          } else if (info.slot && info.slot.indexOf('Evening') !== -1) {
+            startHour = '170000';
+            endHour = '200000';
+          }
+
+          var nowUtc = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d{3}Z$/, 'Z');
+          var escapeIcsText = function (val) {
+            return String(val || '').replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\n/g, '\\n');
+          };
+
+          var lines = [
+            'BEGIN:VCALENDAR',
+            'VERSION:2.0',
+            'PRODID:-//Apollo Dental Care//Appointment Pass//EN',
+            'CALSCALE:GREGORIAN',
+            'METHOD:PUBLISH',
+            'BEGIN:VEVENT',
+            'UID:' + info.refNumber + '@apollodental.in',
+            'DTSTAMP:' + nowUtc,
+            'DTSTART;TZID=Asia/Kolkata:' + dateDigits + 'T' + startHour,
+            'DTEND;TZID=Asia/Kolkata:' + dateDigits + 'T' + endHour,
+            'SUMMARY:' + escapeIcsText('Apollo Dental Care — ' + info.treatment),
+            'DESCRIPTION:' + escapeIcsText('Booking Reference: ' + info.refNumber + '\nPatient: ' + info.name + '\nPreferred Window: ' + info.slot + '\nPhone: +91 99999 99999'),
+            'LOCATION:' + escapeIcsText('Suite 204, Crystal Plaza, Veera Desai Road, Near Azad Nagar Metro Station, Andheri West, Mumbai 400053'),
+            'END:VEVENT',
+            'END:VCALENDAR'
+          ];
+
+          var blob = new Blob([lines.join('\r\n')], { type: 'text/calendar;charset=utf-8' });
+          var url = URL.createObjectURL(blob);
+          var link = document.createElement('a');
+          link.href = url;
+          link.download = 'apollo-dental-' + info.refNumber.toLowerCase() + '.ics';
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+          window.setTimeout(function () {
+            URL.revokeObjectURL(url);
+          }, 1000);
+        }
+
+        // Action Buttons: Add to Calendar (.ics) + Print/Save Pass + Get Clinic Directions
         var actionGrid = document.createElement('div');
         actionGrid.className = 'grid grid-cols-1 sm:grid-cols-2 gap-2.5';
+
+        var calendarBtn = document.createElement('button');
+        calendarBtn.type = 'button';
+        calendarBtn.className = 'inline-flex items-center justify-center min-h-[44px] px-4 py-2.5 rounded-lg bg-[#FFFFFF] hover:bg-[#FAF9F6] border border-[#E7E5E4] text-sm font-semibold text-[#0F766E] shadow-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F766E]/40';
+        calendarBtn.textContent = 'Add to Calendar (.ics)';
+        calendarBtn.addEventListener('click', function () {
+          downloadAppointmentICS(details);
+        });
 
         var printBtn = document.createElement('button');
         printBtn.type = 'button';
@@ -2020,9 +2391,10 @@
         directionsLink.href = CLINIC_MAPS_URL;
         directionsLink.target = '_blank';
         directionsLink.rel = 'noopener noreferrer';
-        directionsLink.className = 'inline-flex items-center justify-center min-h-[44px] px-4 py-2.5 rounded-lg bg-[#FFFFFF] hover:bg-[#FAF9F6] border border-[#E7E5E4] text-sm font-semibold text-[#0F766E] shadow-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F766E]/40';
-        directionsLink.textContent = 'Get Clinic Directions';
+        directionsLink.className = 'sm:col-span-2 inline-flex items-center justify-center min-h-[44px] px-4 py-2.5 rounded-lg bg-[#FFFFFF] hover:bg-[#FAF9F6] border border-[#E7E5E4] text-sm font-medium text-[#1E293B] shadow-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F766E]/40';
+        directionsLink.textContent = 'Get Clinic Directions (Veera Desai Rd)';
 
+        actionGrid.appendChild(calendarBtn);
         actionGrid.appendChild(printBtn);
         actionGrid.appendChild(directionsLink);
 
@@ -2229,6 +2601,7 @@
               name: nameVal,
               refNumber: refNumber,
               treatment: chosenTreatment,
+              isoDate: dateVal,
               friendlyDate: friendlyDate,
               slot: selectedSlot,
               mobile: mobileCheck.formatted
@@ -2742,8 +3115,107 @@
         });
       }
 
+      /* ------------------------------------------------------- */
+      /* 8B. Clinical Case Comparison Slider Controller          */
+      /* ------------------------------------------------------- */
+      var CASE_COMPARISONS = {
+        veneers: {
+          kicker: 'Smile Design · 2 Visits (7 Days)',
+          title: 'Front Edge Repair & Shade Lift',
+          concern: 'Chipped upper front edge and uneven tea/coffee staining unresponsive to routine brushing.',
+          approach: 'Digital shade mapping followed by gentle brightening and minimal-prep porcelain edge bonding.',
+          outcome: 'Natural tooth translucency matched to surrounding enamel—no bright-white artificial look.',
+          hash: '#smile-design',
+          cta: 'View Smile Design Details'
+        },
+        aligners: {
+          kicker: 'Braces & Aligners · 9 Months',
+          title: 'Aligner Gap Closure & Arch Balance',
+          concern: 'Visible spacing between upper front teeth and mild crowding causing food trapping.',
+          approach: 'Digital arch preview followed by removable medical-grade clear trays reviewed every 6 weeks.',
+          outcome: 'Midline gap closed cleanly with custom retainers to hold alignment comfortably.',
+          hash: '#aligners',
+          cta: 'View Braces & Aligners'
+        },
+        rct: {
+          kicker: 'Painless Root Canal · 2 Visits',
+          title: 'Deep Decay Molar Preservation',
+          concern: 'Sharp sensitivity to hot/cold drinks where deep decay reached the tooth nerve chamber.',
+          approach: 'Gentle local numbing, quiet rotary cleaning, apex sealing, and protective ceramic crown.',
+          outcome: 'Natural tooth saved calmly so normal chewing resumes without extraction.',
+          hash: '#root-canal',
+          cta: 'View Painless Root Canal'
+        }
+      };
+
+      function initCaseComparisonSlider() {
+        var stage = document.getElementById('case-comparison-stage');
+        var rangeInput = document.getElementById('case-comparison-range');
+        var tabButtons = Array.prototype.slice.call(document.querySelectorAll('.case-tab-btn'));
+        var svgs = Array.prototype.slice.call(document.querySelectorAll('[data-case-svg]'));
+        var kickerEl = document.getElementById('case-detail-kicker');
+        var titleEl = document.getElementById('case-detail-title');
+        var concernEl = document.getElementById('case-detail-concern');
+        var approachEl = document.getElementById('case-detail-approach');
+        var outcomeEl = document.getElementById('case-detail-outcome');
+        var linkEl = document.getElementById('case-detail-link');
+        var ctaEl = document.getElementById('case-detail-cta');
+
+        if (!stage || !rangeInput) return;
+
+        function setSliderPosition(pct) {
+          var clamped = Math.max(10, Math.min(90, Number(pct) || 52));
+          stage.style.setProperty('--slider-pos', clamped + '%');
+          rangeInput.value = String(clamped);
+        }
+
+        function setActiveScenario(caseId) {
+          var item = CASE_COMPARISONS[caseId];
+          if (!item) return;
+
+          tabButtons.forEach(function (btn) {
+            var active = btn.getAttribute('data-case-id') === caseId;
+            btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+            if (active) {
+              btn.classList.remove('bg-[#FAF9F6]', 'text-[#1E293B]', 'border-[#E7E5E4]');
+              btn.classList.add('bg-[#0F766E]', 'text-white', 'border-[#0F766E]');
+            } else {
+              btn.classList.remove('bg-[#0F766E]', 'text-white', 'border-[#0F766E]');
+              btn.classList.add('bg-[#FAF9F6]', 'text-[#1E293B]', 'border-[#E7E5E4]');
+            }
+          });
+
+          svgs.forEach(function (svg) {
+            if (svg.getAttribute('data-case-svg') === caseId) {
+              svg.classList.remove('hidden');
+            } else {
+              svg.classList.add('hidden');
+            }
+          });
+
+          kickerEl.textContent = item.kicker;
+          titleEl.textContent = item.title;
+          concernEl.textContent = item.concern;
+          approachEl.textContent = item.approach;
+          outcomeEl.textContent = item.outcome;
+          linkEl.setAttribute('href', item.hash);
+          ctaEl.textContent = item.cta;
+          setSliderPosition(52);
+        }
+
+        rangeInput.addEventListener('input', function () {
+          setSliderPosition(rangeInput.value);
+        });
+
+        tabButtons.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            setActiveScenario(btn.getAttribute('data-case-id'));
+          });
+        });
+      }
+
       if ('IntersectionObserver' in window) {
-        var observedIds = ['home', 'first-visit', 'standards', 'book'];
+        var observedIds = ['home', 'first-visit', 'cases', 'standards', 'book'];
         var spyObserver = new IntersectionObserver(
           function (entries) {
             if (homeView.classList.contains('hidden')) return;
@@ -2773,6 +3245,7 @@
 
         updateHeroAvailability();
         updateEmiPreview();
+        initCaseComparisonSlider();
 
         var inlineContainer = document.querySelector('[data-booking-container="inline"]');
         var modalContainer = document.querySelector('[data-booking-container="modal"]');

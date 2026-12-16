@@ -110,6 +110,7 @@
       font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
+      overflow-x: clip;
     }
 
     body {
@@ -117,7 +118,7 @@
       color: #1E293B;
       font-size: 16px;
       line-height: 1.6;
-      overflow-x: hidden;
+      overflow-x: clip;
     }
 
     .font-display {
@@ -143,33 +144,78 @@
       border-radius: 9999px;
     }
 
-    /* Sticky header reading progress hairline */
+    /* Sticky header + reading progress hairline */
+    .site-sticky-header {
+      position: sticky !important;
+      top: 0;
+    }
     #scroll-progress-bar {
       transform: scaleX(0);
       transform-origin: left center;
       will-change: transform;
     }
 
-    /* Hero entrance choreography (pure compositor, never stuck invisible) */
-    @keyframes heroFadeUp {
-      from {
-        opacity: 0;
-        transform: translateY(18px);
+    /* Guarantee zero mobile header phone-number text collision even before Tailwind CDN parses */
+    @media (max-width: 767px) {
+      .header-phone-full {
+        display: none !important;
       }
-      to {
-        opacity: 1;
-        transform: translateY(0);
+    }
+    @media (min-width: 768px) {
+      .header-phone-icon {
+        display: none !important;
+      }
+    }
+    @media (max-width: 400px) {
+      .header-brand-text {
+        font-size: 12px !important;
+      }
+      .header-phone-icon {
+        width: 34px !important;
+        height: 38px !important;
+      }
+      .header-cta-btn {
+        min-height: 38px !important;
+        padding-left: 9px !important;
+        padding-right: 9px !important;
+        font-size: 11px !important;
+      }
+    }
+    @media (max-width: 349px) {
+      .header-brand-text {
+        font-size: 11px !important;
+      }
+      .header-cta-btn {
+        padding-left: 7px !important;
+        padding-right: 7px !important;
+        font-size: 10.5px !important;
       }
     }
 
-    @keyframes heroImageSettle {
-      from {
-        opacity: 0.72;
-        transform: scale(1.045);
+    /* Post-paint hero choreography & dental scan motion graphics */
+    @keyframes heroScanSweep {
+      0% {
+        transform: translateY(-100%);
+        opacity: 0;
       }
-      to {
-        opacity: 1;
+      12% {
+        opacity: 0.9;
+      }
+      88% {
+        opacity: 0.9;
+      }
+      100% {
+        transform: translateY(340%);
+        opacity: 0;
+      }
+    }
+
+    @keyframes heroPhotoBreath {
+      0%, 100% {
         transform: scale(1);
+      }
+      50% {
+        transform: scale(1.03);
       }
     }
 
@@ -179,21 +225,21 @@
         opacity: 0.85;
       }
       70% {
-        transform: scale(2.15);
+        transform: scale(2.25);
         opacity: 0;
       }
       100% {
-        transform: scale(2.15);
+        transform: scale(2.25);
         opacity: 0;
       }
     }
 
     @keyframes sliderHandleNudge {
       0%, 100% {
-        box-shadow: 0 2px 10px rgba(15, 118, 110, 0.22), 0 0 0 0 rgba(15, 118, 110, 0.35);
+        box-shadow: 0 2px 10px rgba(15, 118, 110, 0.24), 0 0 0 0 rgba(15, 118, 110, 0.4);
       }
       50% {
-        box-shadow: 0 4px 14px rgba(15, 118, 110, 0.3), 0 0 0 8px rgba(15, 118, 110, 0);
+        box-shadow: 0 4px 16px rgba(15, 118, 110, 0.34), 0 0 0 10px rgba(15, 118, 110, 0);
       }
     }
 
@@ -217,19 +263,40 @@
       }
     }
 
-    .hero-anim-1 { animation: heroFadeUp 540ms cubic-bezier(0.22, 1, 0.36, 1) 40ms both; }
-    .hero-anim-2 { animation: heroFadeUp 620ms cubic-bezier(0.22, 1, 0.36, 1) 110ms both; }
-    .hero-anim-3 { animation: heroFadeUp 580ms cubic-bezier(0.22, 1, 0.36, 1) 190ms both; }
-    .hero-anim-4 { animation: heroFadeUp 560ms cubic-bezier(0.22, 1, 0.36, 1) 260ms both; }
-    .hero-anim-photo { animation: heroImageSettle 820ms cubic-bezier(0.22, 1, 0.36, 1) 80ms both; }
-    .hero-anim-card { animation: heroFadeUp 600ms cubic-bezier(0.22, 1, 0.36, 1) 320ms both; }
+    .hero-motion-item {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 620ms cubic-bezier(0.22, 1, 0.36, 1), transform 620ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .hero-section-ready .hero-motion-item {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .hero-delay-1 { transition-delay: 40ms; }
+    .hero-delay-2 { transition-delay: 130ms; }
+    .hero-delay-3 { transition-delay: 220ms; }
+    .hero-delay-4 { transition-delay: 310ms; }
+    .hero-delay-5 { transition-delay: 390ms; }
+
+    .hero-scan-line {
+      height: 36%;
+      background: linear-gradient(180deg, rgba(94, 234, 212, 0) 0%, rgba(94, 234, 212, 0.22) 65%, rgba(15, 118, 110, 0.45) 100%);
+      border-bottom: 1.5px solid rgba(94, 234, 212, 0.85);
+      animation: heroScanSweep 4.6s cubic-bezier(0.45, 0, 0.55, 1) 0.5s infinite;
+      will-change: transform, opacity;
+    }
+
+    .hero-photo-ambient {
+      animation: heroPhotoBreath 12s ease-in-out infinite;
+      will-change: transform;
+    }
 
     .status-beacon-ring {
-      animation: softBeaconPulse 2.2s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+      animation: softBeaconPulse 2.1s cubic-bezier(0.16, 1, 0.3, 1) infinite;
     }
 
     .case-thumb-prompt {
-      animation: sliderHandleNudge 2.4s ease-in-out infinite;
+      animation: sliderHandleNudge 2.2s ease-in-out infinite;
       transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), background-color 180ms ease;
     }
     .case-stage-active .case-thumb-prompt,
@@ -242,6 +309,44 @@
       stroke-dasharray: 260;
       stroke-dashoffset: 260;
       animation: clinicalLineDraw 950ms cubic-bezier(0.22, 1, 0.36, 1) 120ms forwards;
+    }
+
+    @keyframes stageScanLine {
+      0% {
+        transform: translateX(-120%);
+        opacity: 0;
+      }
+      15% {
+        opacity: 0.75;
+      }
+      85% {
+        opacity: 0.75;
+      }
+      100% {
+        transform: translateX(460%);
+        opacity: 0;
+      }
+    }
+
+    .case-stage-sheen {
+      width: 24%;
+      background: linear-gradient(90deg, rgba(15, 118, 110, 0) 0%, rgba(94, 234, 212, 0.16) 55%, rgba(15, 118, 110, 0.28) 100%);
+      border-right: 1px solid rgba(15, 118, 110, 0.45);
+      animation: stageScanLine 4.2s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+      will-change: transform, opacity;
+    }
+    .case-stage-active .case-stage-sheen {
+      display: none;
+    }
+
+    .sterile-progress-fill {
+      transition: width 460ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @media (min-width: 768px) {
+      .mobile-bottom-dock {
+        display: none !important;
+      }
     }
 
     .banner-animate-in {
@@ -357,19 +462,21 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .hero-anim-1,
-      .hero-anim-2,
-      .hero-anim-3,
-      .hero-anim-4,
-      .hero-anim-photo,
-      .hero-anim-card,
+      .hero-scan-line,
+      .hero-photo-ambient,
       .status-beacon-ring,
       .case-thumb-prompt,
+      .case-stage-sheen,
       .svg-draw-active,
       .banner-animate-in,
       .faq-item[data-open="true"] .faq-panel {
         animation: none !important;
       }
+      .hero-scan-line,
+      .case-stage-sheen {
+        display: none !important;
+      }
+      .hero-motion-item,
       .faq-chevron,
       .drawer-panel,
       .overlay-backdrop,
@@ -391,6 +498,7 @@
       .treatment-card:hover .treatment-icon-box {
         transform: none !important;
       }
+      .hero-motion-item,
       .reveal-section,
       .reveal-stagger,
       .step-connector-line {
@@ -423,6 +531,7 @@
         border: 1px solid #E7E5E4 !important;
         box-shadow: none !important;
       }
+      .hero-motion-item,
       .reveal-section,
       .reveal-stagger {
         opacity: 1 !important;
@@ -439,18 +548,18 @@
   </a>
 
   <!-- Sticky Top Header (h-16) -->
-  <header class="sticky top-0 z-40 h-16 bg-[#FAF9F6]/95 backdrop-blur-sm border-b border-[#E7E5E4] relative">
+  <header class="site-sticky-header sticky top-0 z-40 h-16 bg-[#FAF9F6]/95 backdrop-blur-sm border-b border-[#E7E5E4]">
     <div id="scroll-progress-bar" aria-hidden="true" class="pointer-events-none absolute bottom-0 left-0 right-0 h-[2px] bg-[#0F766E]"></div>
-    <div class="max-w-[1380px] mx-auto px-2.5 sm:px-6 h-full flex items-center justify-between gap-1.5 sm:gap-6">
+    <div class="max-w-[1380px] mx-auto px-2.5 sm:px-6 h-full flex items-center justify-between gap-1 sm:gap-4">
       <!-- Left: Mobile Drawer Toggle + Brand Wordmark -->
-      <div class="flex items-center gap-1 sm:gap-3 min-w-0">
+      <div class="flex items-center gap-1 sm:gap-3 min-w-0 shrink-0">
         <button
           type="button"
           id="mobile-menu-toggle"
           aria-label="Open navigation menu"
           aria-expanded="false"
           aria-controls="mobile-drawer"
-          class="lg:hidden inline-flex items-center justify-center w-11 h-11 -ml-1.5 rounded-lg text-[#1E293B] hover:bg-[#F3F1EC] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F766E]/40 transition-colors shrink-0"
+          class="lg:hidden inline-flex items-center justify-center w-9 h-10 sm:w-11 sm:h-11 -ml-1 rounded-lg text-[#1E293B] hover:bg-[#F3F1EC] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F766E]/40 transition-colors shrink-0"
         >
           <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
             <line x1="4" y1="7" x2="20" y2="7" />
@@ -461,23 +570,24 @@
 
         <a href="#home" data-route="home" class="inline-flex items-center gap-1.5 sm:gap-2 min-h-[44px] py-1 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F766E]/40 rounded-md">
           <!-- Minimal Tooth & Cross Clinical Mark -->
-          <svg class="w-5 h-5 sm:w-6 sm:h-6 text-[#0F766E] shrink-0" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <svg class="w-[18px] h-[18px] sm:w-6 sm:h-6 text-[#0F766E] shrink-0" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M9.5 4.5C7 4.5 5 6.6 5 9.6c0 2.8 1.2 4.7 1.8 7.5.5 2.4 1 6.4 2.8 6.4 1.2 0 1.8-2.2 2.4-4.2.4-1.3 1-2 2-2s1.6.7 2 2c.6 2 1.2 4.2 2.4 4.2 1.8 0 2.3-4 2.8-6.4.6-2.8 1.8-4.7 1.8-7.5 0-3-2-5.1-4.5-5.1-1.7 0-3 .8-4.5.8s-2.8-.8-4.5-.8Z" />
             <line x1="14" y1="9" x2="14" y2="13.5" />
             <line x1="11.75" y1="11.25" x2="16.25" y2="11.25" />
           </svg>
-          <span class="text-[12.5px] sm:text-base font-semibold tracking-tight text-[#1E293B] whitespace-nowrap">
+          <span class="header-brand-text text-[12.5px] sm:text-base font-semibold tracking-tight text-[#1E293B] whitespace-nowrap">
             Apollo Dental Care
           </span>
         </a>
       </div>
 
-      <!-- Right: Mobile Phone Icon + Desktop Tappable Phone Link + Primary Book Appointment CTA -->
-      <div class="flex items-center gap-1 sm:gap-3 shrink-0">
+      <!-- Right: Mobile Phone Icon (< 768px) + Desktop Tappable Phone Link (768px+) + Primary Book Appointment CTA -->
+      <div class="flex items-center gap-1.5 sm:gap-3 shrink-0">
         <a
           href="tel:+919999999999"
           aria-label="Call Apollo Dental Care at +91 99999 99999"
-          class="inline-flex sm:hidden items-center justify-center w-11 h-11 rounded-lg border border-[#E7E5E4] bg-[#FFFFFF] text-[#0F766E] hover:bg-[#F3F1EC] shrink-0 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F766E]/40"
+          title="Call +91 99999 99999"
+          class="header-phone-icon inline-flex md:hidden items-center justify-center w-9 h-10 sm:w-11 sm:h-11 rounded-lg border border-[#E7E5E4] bg-[#FFFFFF] text-[#0F766E] hover:bg-[#F3F1EC] shrink-0 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F766E]/40"
         >
           <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
@@ -486,7 +596,7 @@
 
         <a
           href="tel:+919999999999"
-          class="hidden sm:inline-flex items-center gap-1.5 min-h-[44px] px-2.5 text-sm font-medium text-[#1E293B] hover:text-[#0F766E] whitespace-nowrap tabular-nums rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F766E]/40"
+          class="header-phone-full hidden md:inline-flex items-center gap-1.5 min-h-[44px] px-2.5 text-sm font-medium text-[#1E293B] hover:text-[#0F766E] whitespace-nowrap tabular-nums rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F766E]/40"
         >
           <svg class="w-4 h-4 text-[#0F766E] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
@@ -497,7 +607,7 @@
         <button
           type="button"
           data-open-booking
-          class="inline-flex items-center justify-center min-h-[44px] px-2.5 sm:px-4 bg-[#0F766E] hover:bg-[#115E59] text-white text-[11.5px] sm:text-sm font-medium rounded-lg whitespace-nowrap shrink-0 shadow-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F766E]/50"
+          class="header-cta-btn inline-flex items-center justify-center min-h-[40px] sm:min-h-[44px] px-2.5 sm:px-4 bg-[#0F766E] hover:bg-[#115E59] text-white text-[11px] sm:text-sm font-medium rounded-lg whitespace-nowrap shrink-0 shadow-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F766E]/50"
         >
           Book Appointment
         </button>
@@ -566,6 +676,9 @@
         <a href="#standards" data-nav-target="standards" class="nav-link flex items-center min-h-[44px] px-3 rounded-lg text-sm text-[#475569] hover:text-[#1E293B] hover:bg-[#F3F1EC] transition-colors">
           Clinic Standards
         </a>
+        <a href="#faq" data-nav-target="faq" class="nav-link flex items-center min-h-[44px] px-3 rounded-lg text-sm text-[#475569] hover:text-[#1E293B] hover:bg-[#F3F1EC] transition-colors">
+          Common Questions
+        </a>
         <a href="#book" data-nav-target="book" class="nav-link flex items-center min-h-[44px] px-3 rounded-lg text-sm font-medium text-[#0F766E] hover:bg-[#F3F1EC] transition-colors">
           Book Appointment
         </a>
@@ -620,6 +733,9 @@
         <a href="#standards" data-nav-target="standards" class="nav-link flex items-center min-h-[44px] px-3 rounded-lg text-sm transition-colors">
           Clinic Standards
         </a>
+        <a href="#faq" data-nav-target="faq" class="nav-link flex items-center min-h-[44px] px-3 rounded-lg text-sm transition-colors">
+          Common Questions
+        </a>
         <a href="#book" data-nav-target="book" class="nav-link flex items-center min-h-[44px] px-3 rounded-lg text-sm font-medium transition-colors">
           Book Appointment
         </a>
@@ -641,27 +757,27 @@
       <!-- ========================================================= -->
       <div id="home-view">
 
-        <!-- 1. Hero Section (2-Column Desktop Split, Zero-Latency LCP) -->
-        <section id="home" class="scroll-mt-20 py-12 sm:py-16 lg:py-24 border-b border-[#E7E5E4]">
+        <!-- 1. Hero Section (2-Column Desktop Split, Zero-Latency LCP + Live Clinical Motion) -->
+        <section id="home" class="scroll-mt-20 py-10 sm:py-16 lg:py-24 border-b border-[#E7E5E4]">
           <div class="max-w-5xl mx-auto px-4 sm:px-8 lg:px-12">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
               <!-- Left Column: Copy + Dual CTAs -->
               <div class="lg:col-span-7">
-                <p class="hero-anim-1 text-xs sm:text-[13px] font-medium text-[#0F766E] mb-4 sm:mb-5 flex flex-wrap items-center gap-x-2 gap-y-1">
+                <p class="hero-motion-item hero-delay-1 text-xs sm:text-[13px] font-medium text-[#0F766E] mb-4 sm:mb-5 flex flex-wrap items-center gap-x-2 gap-y-1">
                   <span>Andheri West, Mumbai</span>
                   <span class="text-[#475569]" aria-hidden="true">·</span>
                   <span class="text-[#475569] tabular-nums">Mon–Sat, 10 AM – 8 PM</span>
                 </p>
 
-                <h1 class="hero-anim-2 font-display text-[40px] sm:text-5xl xl:text-[62px] leading-[1.06] text-[#1E293B] mb-5">
+                <h1 class="hero-motion-item hero-delay-2 font-display text-[38px] sm:text-5xl xl:text-[62px] leading-[1.06] text-[#1E293B] mb-5">
                   Putting off that toothache or hiding your smile?
                 </h1>
 
-                <p class="hero-anim-3 text-base sm:text-[17px] leading-[1.65] text-[#475569] max-w-xl mb-8">
+                <p class="hero-motion-item hero-delay-3 text-base sm:text-[17px] leading-[1.65] text-[#475569] max-w-xl mb-7">
                   Gentle, modern dentistry in Andheri West—clear estimates, digital precision, and treatment in fewer visits. Sudden toothache? Same-day emergency slots reserved daily.
                 </p>
 
-                <div class="hero-anim-4 flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4">
+                <div class="hero-motion-item hero-delay-4 flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4 mb-8">
                   <button
                     type="button"
                     data-open-booking
@@ -677,10 +793,32 @@
                     Explore Solutions ↓
                   </a>
                 </div>
+
+                <!-- Animated Clinical Benchmark Strip -->
+                <div class="hero-motion-item hero-delay-5 grid grid-cols-3 gap-3 sm:gap-5 pt-6 border-t border-[#E7E5E4]">
+                  <div>
+                    <p class="font-display text-2xl sm:text-3xl leading-none text-[#0F766E] tabular-nums">
+                      <span class="hero-count-num" data-target="15" data-suffix=" min">15 min</span>
+                    </p>
+                    <p class="text-[11px] sm:text-xs text-[#475569] mt-1 leading-snug">Digital RVG scan &amp; plan</p>
+                  </div>
+                  <div>
+                    <p class="font-display text-2xl sm:text-3xl leading-none text-[#0F766E] tabular-nums">
+                      <span class="hero-count-num" data-target="4" data-suffix="-Step">4-Step</span>
+                    </p>
+                    <p class="text-[11px] sm:text-xs text-[#475569] mt-1 leading-snug">Class-B autoclave sterile</p>
+                  </div>
+                  <div>
+                    <p class="font-display text-2xl sm:text-3xl leading-none text-[#0F766E] tabular-nums">
+                      <span>0% EMI</span>
+                    </p>
+                    <p class="text-[11px] sm:text-xs text-[#475569] mt-1 leading-snug">Upfront ₹ written quote</p>
+                  </div>
+                </div>
               </div>
 
-              <!-- Right Column: Verified Hero Editorial Photo (LCP prioritized) + Dynamic Availability Card -->
-              <div class="lg:col-span-5">
+              <!-- Right Column: Verified Hero Editorial Photo + Subtle Scan Sweep + Dynamic Availability Card -->
+              <div class="lg:col-span-5 hero-motion-item hero-delay-3">
                 <div class="relative">
                   <div class="relative aspect-[4/3] w-full rounded-2xl overflow-hidden border border-[#E7E5E4] bg-[#F3F1EC] shadow-sm">
                     <img
@@ -690,8 +828,15 @@
                       decoding="async"
                       referrerpolicy="no-referrer"
                       data-fallback-photo="hero"
-                      class="hero-anim-photo w-full h-full object-cover object-center"
+                      class="hero-photo-ambient w-full h-full object-cover object-center"
                     />
+                    <!-- Subtle Digital RVG Precision Scan Sweep Overlay -->
+                    <div aria-hidden="true" class="hero-scan-line pointer-events-none absolute inset-x-0 top-0"></div>
+                    <!-- Floating Top Tag on Photo -->
+                    <div class="pointer-events-none hidden sm:inline-flex items-center gap-1.5 absolute top-3.5 left-3.5 px-2.5 py-1 rounded-full bg-[#FFFFFF]/90 backdrop-blur-sm border border-[#E7E5E4] text-[11px] font-medium text-[#1E293B] shadow-sm">
+                      <span class="w-1.5 h-1.5 rounded-full bg-[#0F766E]" aria-hidden="true"></span>
+                      <span>Digital Scan &amp; Same-Day Relief</span>
+                    </div>
                     <!-- Sage-tinted SVG Fallback (hidden unless img errors) -->
                     <div class="photo-fallback hidden absolute inset-0 bg-[#F3F1EC] flex flex-col items-center justify-center p-6 text-center">
                       <svg class="w-12 h-12 text-[#0F766E] mb-3" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -703,7 +848,7 @@
                   </div>
 
                   <!-- Anchored Clinic Availability Card (below photo on mobile, overlaid bottom on sm+) -->
-                  <div class="hero-anim-card mt-3 sm:mt-0 sm:absolute sm:bottom-4 sm:left-4 sm:right-4 bg-[#FFFFFF]/95 backdrop-blur-sm border border-[#E7E5E4] rounded-xl px-4 py-3 shadow-sm flex items-center justify-between gap-3">
+                  <div class="mt-3 sm:mt-0 sm:absolute sm:bottom-4 sm:left-4 sm:right-4 bg-[#FFFFFF]/95 backdrop-blur-sm border border-[#E7E5E4] rounded-xl px-4 py-3 shadow-sm flex items-center justify-between gap-3">
                     <div class="min-w-0">
                       <div class="flex items-center gap-2">
                         <span class="relative flex h-2 w-2 shrink-0" aria-hidden="true">
@@ -1360,12 +1505,18 @@
                       </svg>
                     </div>
 
+                    <!-- Subtle Clinical Scan Sheen until dragged -->
+                    <div aria-hidden="true" class="case-stage-sheen pointer-events-none absolute inset-y-0 left-0"></div>
+
                     <!-- Corner Stage Labels -->
                     <span class="pointer-events-none absolute top-3 left-3 px-2.5 py-1 rounded bg-[#FFFFFF]/95 border border-[#E7E5E4] text-[11px] font-semibold text-[#1E293B]">
                       Initial Concern
                     </span>
                     <span class="pointer-events-none absolute top-3 right-3 px-2.5 py-1 rounded bg-[#0F766E] text-[11px] font-semibold text-white">
                       Completed Plan
+                    </span>
+                    <span id="case-split-readout" class="pointer-events-none absolute bottom-3 left-1/2 -translate-x-1/2 px-2.5 py-1 rounded-full bg-[#FFFFFF]/95 border border-[#E7E5E4] text-[11px] font-medium text-[#475569] whitespace-nowrap shadow-sm tabular-nums">
+                      Initial 52% · Plan 48%
                     </span>
 
                     <!-- Draggable Divider Line & Thumb Handle -->
@@ -1599,6 +1750,164 @@
                 </p>
               </div>
             </div>
+            <!-- Interactive 4-Step Class-B Sterilization Cycle Tracker -->
+            <div class="mt-8 bg-[#123833] border border-[#1E4D47] rounded-2xl p-5 sm:p-7" aria-label="4-Step instrument sterilization cycle">
+              <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4">
+                <div>
+                  <p class="text-xs font-semibold tracking-wide text-[#5EEAD4]">Live Protocol Walkthrough</p>
+                  <h3 class="font-display text-2xl leading-[1.2] text-[#FAF9F6]">
+                    How every instrument pouch is prepared before your visit
+                  </h3>
+                </div>
+                <span id="sterile-cycle-badge" class="self-start sm:self-center text-xs font-medium text-[#5EEAD4] tabular-nums">
+                  Step 01 of 04
+                </span>
+              </div>
+
+              <!-- Animated Progress Line -->
+              <div class="h-1.5 w-full rounded-full bg-[#0D2B27] overflow-hidden mb-4 border border-[#1E4D47]">
+                <div id="sterile-progress-fill" class="sterile-progress-fill h-full bg-[#5EEAD4] rounded-full" style="width: 25%;"></div>
+              </div>
+
+              <!-- 4 Clickable Cycle Steps -->
+              <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 mb-4" role="tablist" aria-label="Sterilization steps">
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected="true"
+                  data-sterile-step="0"
+                  class="sterile-step-btn min-h-[44px] px-3 py-2 rounded-xl border text-left transition-colors bg-[#0F766E] border-[#5EEAD4] text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5EEAD4]/60"
+                >
+                  <span class="block text-[11px] font-semibold text-[#CCFBF1] tabular-nums">01</span>
+                  <span class="block text-xs sm:text-sm font-medium leading-tight">Ultrasonic Bath</span>
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected="false"
+                  data-sterile-step="1"
+                  class="sterile-step-btn min-h-[44px] px-3 py-2 rounded-xl border text-left transition-colors bg-[#0D2B27] border-[#1E4D47] text-[#CBD5E1] hover:border-[#5EEAD4]/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5EEAD4]/60"
+                >
+                  <span class="block text-[11px] font-semibold text-[#5EEAD4] tabular-nums">02</span>
+                  <span class="block text-xs sm:text-sm font-medium leading-tight">Enzyme Disinfection</span>
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected="false"
+                  data-sterile-step="2"
+                  class="sterile-step-btn min-h-[44px] px-3 py-2 rounded-xl border text-left transition-colors bg-[#0D2B27] border-[#1E4D47] text-[#CBD5E1] hover:border-[#5EEAD4]/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5EEAD4]/60"
+                >
+                  <span class="block text-[11px] font-semibold text-[#5EEAD4] tabular-nums">03</span>
+                  <span class="block text-xs sm:text-sm font-medium leading-tight">Sealed Indicator Pouch</span>
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected="false"
+                  data-sterile-step="3"
+                  class="sterile-step-btn min-h-[44px] px-3 py-2 rounded-xl border text-left transition-colors bg-[#0D2B27] border-[#1E4D47] text-[#CBD5E1] hover:border-[#5EEAD4]/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5EEAD4]/60"
+                >
+                  <span class="block text-[11px] font-semibold text-[#5EEAD4] tabular-nums">04</span>
+                  <span class="block text-xs sm:text-sm font-medium leading-tight">Class-B Autoclave 134°C</span>
+                </button>
+              </div>
+
+              <p id="sterile-step-caption" class="text-sm text-[#E2E8F0] leading-[1.6]" aria-live="polite">
+                High-frequency ultrasonic waves remove microscopic debris from instrument grooves before hand rinsing.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5B. Common Questions FAQ Accordion (#faq) -->
+        <section id="faq" class="scroll-mt-20 py-16 lg:py-24 bg-[#F3F1EC] border-b border-[#E7E5E4] reveal-section">
+          <div class="max-w-5xl mx-auto px-4 sm:px-8 lg:px-12">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+              <div class="lg:col-span-5">
+                <p class="text-xs font-semibold tracking-wide text-[#0F766E] mb-2">Common Questions</p>
+                <h2 class="font-display text-3xl sm:text-5xl leading-[1.1] text-[#1E293B] mb-3">
+                  Clear answers before you sit in the chair
+                </h2>
+                <p class="text-base leading-[1.6] text-[#475569]">
+                  Straightforward details on pain control, upfront fees, same-day toothache relief, and reaching our Andheri West clinic.
+                </p>
+              </div>
+
+              <div class="lg:col-span-7 space-y-3" id="home-faq-list">
+                <div class="faq-item home-faq-item bg-[#FFFFFF] border border-[#E7E5E4] rounded-xl shadow-sm overflow-hidden" data-open="true">
+                  <button
+                    type="button"
+                    id="home-faq-btn-0"
+                    aria-expanded="true"
+                    aria-controls="home-faq-panel-0"
+                    class="faq-trigger w-full min-h-[52px] px-5 py-4 flex items-center justify-between gap-4 text-left hover:bg-[#FAF9F6] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#0F766E]/40"
+                  >
+                    <span class="text-sm sm:text-base font-medium text-[#1E293B]">Does a root canal really hurt?</span>
+                    <svg class="faq-chevron w-4 h-4 text-[#0F766E] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <polyline points="6 9 12 15 18 9" />
+                    </svg>
+                  </button>
+                  <div id="home-faq-panel-0" role="region" aria-labelledby="home-faq-btn-0" class="faq-panel px-5 pb-5 pt-2 text-sm sm:text-base leading-[1.6] text-[#475569] border-t border-[#E7E5E4]/60">
+                    With topical numbing gel, patient local anesthesia, and quiet rotary instruments, most patients feel only gentle vibration and water spray—far calmer than the toothache itself.
+                  </div>
+                </div>
+
+                <div class="faq-item home-faq-item bg-[#FFFFFF] border border-[#E7E5E4] rounded-xl shadow-sm overflow-hidden" data-open="false">
+                  <button
+                    type="button"
+                    id="home-faq-btn-1"
+                    aria-expanded="false"
+                    aria-controls="home-faq-panel-1"
+                    class="faq-trigger w-full min-h-[52px] px-5 py-4 flex items-center justify-between gap-4 text-left hover:bg-[#FAF9F6] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#0F766E]/40"
+                  >
+                    <span class="text-sm sm:text-base font-medium text-[#1E293B]">What happens during my first checkup &amp; digital X-ray?</span>
+                    <svg class="faq-chevron w-4 h-4 text-[#0F766E] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <polyline points="6 9 12 15 18 9" />
+                    </svg>
+                  </button>
+                  <div id="home-faq-panel-1" role="region" aria-labelledby="home-faq-btn-1" class="faq-panel hidden px-5 pb-5 pt-2 text-sm sm:text-base leading-[1.6] text-[#475569] border-t border-[#E7E5E4]/60">
+                    Your 15-minute visit includes a calm gum and tooth check, a low-radiation RVG X-ray shown right on-screen, and a clear written ₹ estimate before you decide on any procedure.
+                  </div>
+                </div>
+
+                <div class="faq-item home-faq-item bg-[#FFFFFF] border border-[#E7E5E4] rounded-xl shadow-sm overflow-hidden" data-open="false">
+                  <button
+                    type="button"
+                    id="home-faq-btn-2"
+                    aria-expanded="false"
+                    aria-controls="home-faq-panel-2"
+                    class="faq-trigger w-full min-h-[52px] px-5 py-4 flex items-center justify-between gap-4 text-left hover:bg-[#FAF9F6] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#0F766E]/40"
+                  >
+                    <span class="text-sm sm:text-base font-medium text-[#1E293B]">Do you reserve same-day slots for sudden toothache?</span>
+                    <svg class="faq-chevron w-4 h-4 text-[#0F766E] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <polyline points="6 9 12 15 18 9" />
+                    </svg>
+                  </button>
+                  <div id="home-faq-panel-2" role="region" aria-labelledby="home-faq-btn-2" class="faq-panel hidden px-5 pb-5 pt-2 text-sm sm:text-base leading-[1.6] text-[#475569] border-t border-[#E7E5E4]/60">
+                    Yes. We keep daily emergency buffers Monday through Saturday for severe tooth pain, facial swelling, or a broken filling—request a slot online or tap the call icon to speak directly with our desk.
+                  </div>
+                </div>
+
+                <div class="faq-item home-faq-item bg-[#FFFFFF] border border-[#E7E5E4] rounded-xl shadow-sm overflow-hidden" data-open="false">
+                  <button
+                    type="button"
+                    id="home-faq-btn-3"
+                    aria-expanded="false"
+                    aria-controls="home-faq-panel-3"
+                    class="faq-trigger w-full min-h-[52px] px-5 py-4 flex items-center justify-between gap-4 text-left hover:bg-[#FAF9F6] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#0F766E]/40"
+                  >
+                    <span class="text-sm sm:text-base font-medium text-[#1E293B]">How close are you to Azad Nagar Metro &amp; is parking available?</span>
+                    <svg class="faq-chevron w-4 h-4 text-[#0F766E] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <polyline points="6 9 12 15 18 9" />
+                    </svg>
+                  </button>
+                  <div id="home-faq-panel-3" role="region" aria-labelledby="home-faq-btn-3" class="faq-panel hidden px-5 pb-5 pt-2 text-sm sm:text-base leading-[1.6] text-[#475569] border-t border-[#E7E5E4]/60">
+                    Crystal Plaza is a 2-minute walk from Azad Nagar Metro Station on Veera Desai Road, with lift access to Suite 204 and visitor two-wheeler and car parking inside the compound.
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
         </section>
 
@@ -1614,10 +1923,23 @@
                 <p class="text-base leading-[1.6] text-[#475569] mb-6">
                   Pick a treatment, preferred date, and time window. Our front desk will call you during clinic hours to confirm your exact slot.
                 </p>
-                <div class="p-5 rounded-2xl bg-[#F3F1EC] border border-[#E7E5E4] space-y-2 text-sm text-[#475569]">
-                  <p class="font-semibold text-[#1E293B]">Same-day toothache slots</p>
-                  <p>In acute dental pain? Submit your request or call <a href="tel:+919999999999" class="font-medium text-[#0F766E] underline underline-offset-2 tabular-nums">+91 99999 99999</a> for priority relief slots.</p>
-                  <p class="pt-2 border-t border-[#E7E5E4] text-xs text-[#475569]">
+                <div class="p-5 rounded-2xl bg-[#F3F1EC] border border-[#E7E5E4] space-y-3 text-sm text-[#475569]">
+                  <div>
+                    <p class="font-semibold text-[#1E293B]">Same-day toothache slots</p>
+                    <p class="mt-1 leading-[1.55]">In acute dental pain? Submit your request or call our priority desk directly for same-day relief slots.</p>
+                  </div>
+                  <div>
+                    <a
+                      href="tel:+919999999999"
+                      class="inline-flex items-center gap-2 min-h-[44px] px-4 py-2 rounded-lg bg-[#FFFFFF] hover:bg-[#FAF9F6] border border-[#E7E5E4] text-sm font-semibold text-[#0F766E] whitespace-nowrap shadow-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F766E]/40"
+                    >
+                      <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
+                      </svg>
+                      <span>Call Priority Desk</span>
+                    </a>
+                  </div>
+                  <p class="pt-2.5 border-t border-[#E7E5E4] text-xs text-[#475569]">
                     2 min walk from Azad Nagar Metro · UPI, Cards &amp; 0% EMI
                   </p>
                 </div>
@@ -1645,7 +1967,7 @@
       <!-- ========================================================= -->
       <!-- 7. FOOTER & GOOGLE MAPS SHOWPIECE                         -->
       <!-- ========================================================= -->
-      <footer class="bg-[#F3F1EC] py-14 sm:py-16">
+      <footer class="bg-[#F3F1EC] py-14 pb-28 md:pb-16">
         <div class="max-w-5xl mx-auto px-4 sm:px-8 lg:px-12">
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 pb-10 border-b border-[#E7E5E4] items-start">
             <!-- Left 7 cols: Clinic Details, Timings & Contact -->
@@ -1688,8 +2010,11 @@
                 <h3 class="text-xs font-semibold tracking-wide text-[#1E293B] mb-2.5">Direct Contact</h3>
                 <div class="space-y-0.5 text-sm">
                   <div>
-                    <a href="tel:+919999999999" class="inline-flex items-center min-h-[44px] font-medium text-[#0F766E] hover:text-[#115E59] tabular-nums transition-colors rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F766E]/40">
-                      +91 99999 99999
+                    <a href="tel:+919999999999" class="inline-flex items-center gap-1.5 min-h-[44px] font-medium text-[#0F766E] hover:text-[#115E59] tabular-nums transition-colors rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F766E]/40">
+                      <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
+                      </svg>
+                      <span>+91 99999 99999</span>
                     </a>
                   </div>
                   <div>
@@ -1771,6 +2096,27 @@
         </div>
       </div>
     </div>
+  </div>
+
+  <!-- Mobile Quick-Action Bar (< 768px) with Non-Colliding Phone Icon & Book CTA -->
+  <div class="mobile-bottom-dock md:hidden fixed bottom-0 inset-x-0 z-30 bg-[#FAF9F6]/95 backdrop-blur-sm border-t border-[#E7E5E4] px-3 py-2 flex items-center gap-2.5 shadow-sm">
+    <a
+      href="tel:+919999999999"
+      aria-label="Call Apollo Dental Care"
+      class="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 rounded-lg bg-[#FFFFFF] border border-[#E7E5E4] text-sm font-semibold text-[#0F766E] hover:bg-[#F3F1EC] whitespace-nowrap shrink-0 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F766E]/40"
+    >
+      <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
+      </svg>
+      <span>Call Clinic</span>
+    </a>
+    <button
+      type="button"
+      data-open-booking
+      class="flex-1 inline-flex items-center justify-center min-h-[44px] px-4 rounded-lg bg-[#0F766E] hover:bg-[#115E59] text-white text-sm font-medium whitespace-nowrap shadow-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F766E]/50"
+    >
+      Book Appointment
+    </button>
   </div>
 
   <!-- ========================================================= -->
@@ -2106,7 +2452,7 @@
         }
       };
 
-      var HOME_SECTION_HASHES = ['home', 'treatments', 'first-visit', 'lead-dentist', 'cases', 'standards', 'book'];
+      var HOME_SECTION_HASHES = ['home', 'treatments', 'first-visit', 'lead-dentist', 'cases', 'standards', 'faq', 'book'];
       var TIME_SLOTS = [
         'Morning 10 AM – 1 PM',
         'Afternoon 2 PM – 5 PM',
@@ -2434,6 +2780,12 @@
       /* ------------------------------------------------------- */
       var bookingInstances = {};
 
+      var COMFORT_PREFS = [
+        'Topical numbing gel',
+        'Pause-anytime signal',
+        'Explain X-ray first'
+      ];
+
       function createBookingFormMarkup(instanceId) {
         var todayISO = getTodayLocalISO();
         var optionsHtml = TREATMENT_OPTIONS.map(function (opt) {
@@ -2449,6 +2801,15 @@
             '<button type="button" role="radio" aria-checked="' + (isDefault ? 'true' : 'false') + '" data-slot-value="' + escapeHtml(slot) + '" ' +
             'class="slot-pill min-h-[44px] px-3 py-2 rounded-lg border ' + activeClasses + ' text-xs sm:text-[13px] font-medium hover:border-[#0F766E] transition-colors text-left sm:text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F766E]/40">' +
             escapeHtml(slot) +
+            '</button>'
+          );
+        }).join('');
+
+        var comfortPillsHtml = COMFORT_PREFS.map(function (pref) {
+          return (
+            '<button type="button" aria-pressed="false" data-comfort-value="' + escapeHtml(pref) + '" ' +
+            'class="comfort-pill min-h-[38px] px-3 py-1.5 rounded-lg border border-[#E7E5E4] bg-[#FAF9F6] text-xs font-medium text-[#475569] hover:border-[#0F766E] hover:text-[#1E293B] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F766E]/40">' +
+            escapeHtml(pref) +
             '</button>'
           );
         }).join('');
@@ -2488,6 +2849,13 @@
                 '<label for="' + instanceId + '-mobile" class="block text-sm font-medium text-[#1E293B] mb-1.5">Mobile Number</label>' +
                 '<input type="tel" id="' + instanceId + '-mobile" name="mobile" autocomplete="tel" inputmode="numeric" placeholder="10-digit mobile number" required class="w-full min-h-[44px] px-3.5 py-2.5 rounded-lg bg-[#FAF9F6] border border-[#E7E5E4] text-sm text-[#1E293B] tabular-nums placeholder:text-[#475569]/60 focus:outline-none focus:ring-2 focus:ring-[#0F766E]/25 focus:border-[#0F766E]" />' +
                 '<p id="' + instanceId + '-mobile-error" class="hidden mt-1.5 text-xs text-red-700" role="alert"></p>' +
+              '</div>' +
+            '</div>' +
+
+            '<div>' +
+              '<span class="block text-xs font-medium text-[#475569] mb-1.5">Chair Comfort Preferences (Optional)</span>' +
+              '<div class="flex flex-wrap gap-2" role="group" aria-label="Chair comfort preferences">' +
+                comfortPillsHtml +
               '</div>' +
             '</div>' +
 
@@ -2539,6 +2907,13 @@
           { label: 'Time Slot', value: details.slot, valueClass: 'font-medium text-[#1E293B] text-right' },
           { label: 'Mobile', value: details.mobile, valueClass: 'font-medium text-[#1E293B] text-right tabular-nums' }
         ];
+        if (details.comfortNotes && details.comfortNotes.length) {
+          rows.push({
+            label: 'Comfort Notes',
+            value: details.comfortNotes.join(', '),
+            valueClass: 'font-medium text-[#0F766E] text-right'
+          });
+        }
 
         rows.forEach(function (row) {
           var rowEl = document.createElement('div');
@@ -2577,6 +2952,11 @@
             return String(val || '').replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\n/g, '\\n');
           };
 
+          var descriptionText = 'Booking Reference: ' + info.refNumber + '\nPatient: ' + info.name + '\nPreferred Window: ' + info.slot + '\nPhone: +91 99999 99999';
+          if (info.comfortNotes && info.comfortNotes.length) {
+            descriptionText += '\nComfort Notes: ' + info.comfortNotes.join(', ');
+          }
+
           var lines = [
             'BEGIN:VCALENDAR',
             'VERSION:2.0',
@@ -2589,7 +2969,7 @@
             'DTSTART;TZID=Asia/Kolkata:' + dateDigits + 'T' + startHour,
             'DTEND;TZID=Asia/Kolkata:' + dateDigits + 'T' + endHour,
             'SUMMARY:' + escapeIcsText('Apollo Dental Care — ' + info.treatment),
-            'DESCRIPTION:' + escapeIcsText('Booking Reference: ' + info.refNumber + '\nPatient: ' + info.name + '\nPreferred Window: ' + info.slot + '\nPhone: +91 99999 99999'),
+            'DESCRIPTION:' + escapeIcsText(descriptionText),
             'LOCATION:' + escapeIcsText('Suite 204, Crystal Plaza, Veera Desai Road, Near Azad Nagar Metro Station, Andheri West, Mumbai 400053'),
             'END:VEVENT',
             'END:VCALENDAR'
@@ -2675,9 +3055,26 @@
         var mobileInput = container.querySelector('#' + instanceId + '-mobile');
         var mobileError = container.querySelector('#' + instanceId + '-mobile-error');
         var slotButtons = Array.prototype.slice.call(container.querySelectorAll('.slot-pill'));
+        var comfortButtons = Array.prototype.slice.call(container.querySelectorAll('.comfort-pill'));
 
         var selectedSlot = DEFAULT_TIME_SLOT;
+        var selectedComforts = [];
         var isConfirmedState = false;
+
+        function applyComfortButtonStyles() {
+          comfortButtons.forEach(function (btn) {
+            var val = btn.getAttribute('data-comfort-value');
+            var active = selectedComforts.indexOf(val) !== -1;
+            btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+            if (active) {
+              btn.classList.remove('bg-[#FAF9F6]', 'text-[#475569]', 'border-[#E7E5E4]');
+              btn.classList.add('bg-[#E6F4F1]', 'text-[#0F766E]', 'border-[#0F766E]');
+            } else {
+              btn.classList.remove('bg-[#E6F4F1]', 'text-[#0F766E]', 'border-[#0F766E]');
+              btn.classList.add('bg-[#FAF9F6]', 'text-[#475569]', 'border-[#E7E5E4]');
+            }
+          });
+        }
 
         function applySlotButtonStyles() {
           slotButtons.forEach(function (item) {
@@ -2743,6 +3140,19 @@
           });
         });
 
+        comfortButtons.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var val = btn.getAttribute('data-comfort-value');
+            var idx = selectedComforts.indexOf(val);
+            if (idx === -1) {
+              selectedComforts.push(val);
+            } else {
+              selectedComforts.splice(idx, 1);
+            }
+            applyComfortButtonStyles();
+          });
+        });
+
         nameInput.addEventListener('input', function () {
           if (nameInput.value.trim().length >= 2) {
             setError(nameInput, nameError, '');
@@ -2760,7 +3170,9 @@
           form.reset();
           dateInput.min = getTodayLocalISO();
           selectedSlot = DEFAULT_TIME_SLOT;
+          selectedComforts = [];
           applySlotButtonStyles();
+          applyComfortButtonStyles();
           dateNote.classList.add('hidden');
           dateNote.textContent = '';
           setError(dateInput, dateError, '');
@@ -2849,7 +3261,8 @@
               isoDate: dateVal,
               friendlyDate: friendlyDate,
               slot: selectedSlot,
-              mobile: mobileCheck.formatted
+              mobile: mobileCheck.formatted,
+              comfortNotes: selectedComforts.slice()
             },
             function () {
               resetFormState();
@@ -3395,7 +3808,7 @@
               }
             });
           },
-          { rootMargin: '0px 0px -12% 0px', threshold: 0.02 }
+          { rootMargin: '0px 0px -2% 0px', threshold: 0.01 }
         );
         revealTargets.forEach(function (el) {
           revealObserver.observe(el);
@@ -3438,6 +3851,7 @@
       function initCaseComparisonSlider() {
         var stage = document.getElementById('case-comparison-stage');
         var rangeInput = document.getElementById('case-comparison-range');
+        var splitReadoutEl = document.getElementById('case-split-readout');
         var detailPanel = document.getElementById('case-detail-panel');
         var tabButtons = Array.prototype.slice.call(document.querySelectorAll('.case-tab-btn'));
         var svgs = Array.prototype.slice.call(document.querySelectorAll('[data-case-svg]'));
@@ -3459,6 +3873,10 @@
           var clamped = Math.max(10, Math.min(90, Number(pct) || 52));
           stage.style.setProperty('--slider-pos', clamped + '%');
           rangeInput.value = String(clamped);
+          if (splitReadoutEl) {
+            var initialPct = Math.round(clamped);
+            splitReadoutEl.textContent = 'Initial ' + initialPct + '% · Plan ' + (100 - initialPct) + '%';
+          }
         }
 
         function cancelAutoSweep() {
@@ -3583,19 +4001,163 @@
               entries.forEach(function (entry) {
                 if (entry.isIntersecting) {
                   triggerSvgDraw('veneers');
-                  window.setTimeout(runAutoDemoSweep, 380);
+                  window.setTimeout(runAutoDemoSweep, 320);
                   obs.unobserve(entry.target);
                 }
               });
             },
-            { threshold: 0.35 }
+            { threshold: 0.25 }
           );
           casesObserver.observe(stage);
         }
       }
 
+      /* ------------------------------------------------------- */
+      /* 8C. Interactive 4-Step Sterilization Cycle & Home FAQ   */
+      /* ------------------------------------------------------- */
+      function initSterilizationCycle() {
+        var stepBtns = Array.prototype.slice.call(document.querySelectorAll('.sterile-step-btn'));
+        var fillEl = document.getElementById('sterile-progress-fill');
+        var badgeEl = document.getElementById('sterile-cycle-badge');
+        var captionEl = document.getElementById('sterile-step-caption');
+        var standardsSection = document.getElementById('standards');
+        if (!stepBtns.length || !fillEl || !captionEl) return;
+
+        var STERILE_STEPS = [
+          'High-frequency ultrasonic waves remove microscopic debris from instrument grooves before hand rinsing.',
+          'Medical-grade enzymatic solution disinfects burs and mirrors cleanly without corroding precision steel.',
+          'Each set is dried and sealed in a colour-changing sterile indicator pouch prior to autoclaving.',
+          'Class-B vacuum autoclave cycles reach 134°C and remain sealed until opened chairside for your visit.'
+        ];
+
+        var activeStep = 0;
+        var cycleTimer = null;
+        var userSelectedStep = false;
+
+        function renderSterileStep(idx) {
+          activeStep = ((idx % STERILE_STEPS.length) + STERILE_STEPS.length) % STERILE_STEPS.length;
+          fillEl.style.width = ((activeStep + 1) * 25) + '%';
+          if (badgeEl) {
+            badgeEl.textContent = 'Step 0' + (activeStep + 1) + ' of 04';
+          }
+          captionEl.textContent = STERILE_STEPS[activeStep];
+
+          stepBtns.forEach(function (btn, btnIdx) {
+            var isMatch = btnIdx === activeStep;
+            btn.setAttribute('aria-selected', isMatch ? 'true' : 'false');
+            var numSpan = btn.querySelector('span:first-child');
+            if (isMatch) {
+              btn.classList.remove('bg-[#0D2B27]', 'border-[#1E4D47]', 'text-[#CBD5E1]');
+              btn.classList.add('bg-[#0F766E]', 'border-[#5EEAD4]', 'text-white');
+              if (numSpan) {
+                numSpan.classList.remove('text-[#5EEAD4]');
+                numSpan.classList.add('text-[#CCFBF1]');
+              }
+            } else {
+              btn.classList.remove('bg-[#0F766E]', 'border-[#5EEAD4]', 'text-white');
+              btn.classList.add('bg-[#0D2B27]', 'border-[#1E4D47]', 'text-[#CBD5E1]');
+              if (numSpan) {
+                numSpan.classList.remove('text-[#CCFBF1]');
+                numSpan.classList.add('text-[#5EEAD4]');
+              }
+            }
+          });
+        }
+
+        function stopCycle() {
+          if (cycleTimer) {
+            window.clearInterval(cycleTimer);
+            cycleTimer = null;
+          }
+        }
+
+        function startCycle() {
+          if (reduceMotion || userSelectedStep || cycleTimer) return;
+          cycleTimer = window.setInterval(function () {
+            renderSterileStep(activeStep + 1);
+          }, 2800);
+        }
+
+        stepBtns.forEach(function (btn, idx) {
+          btn.addEventListener('click', function () {
+            userSelectedStep = true;
+            stopCycle();
+            renderSterileStep(idx);
+          });
+        });
+
+        renderSterileStep(0);
+
+        if (!reduceMotion && standardsSection && 'IntersectionObserver' in window) {
+          var cycleObserver = new IntersectionObserver(
+            function (entries) {
+              entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                  startCycle();
+                } else {
+                  stopCycle();
+                }
+              });
+            },
+            { threshold: 0.2 }
+          );
+          cycleObserver.observe(standardsSection);
+        }
+      }
+
+      function initHomeFaqAccordion() {
+        var homeFaqItems = Array.prototype.slice.call(document.querySelectorAll('.home-faq-item'));
+        homeFaqItems.forEach(function (item) {
+          var trigger = item.querySelector('.faq-trigger');
+          var panel = item.querySelector('.faq-panel');
+          if (!trigger || !panel) return;
+          trigger.addEventListener('click', function () {
+            var currentlyOpen = item.getAttribute('data-open') === 'true';
+            homeFaqItems.forEach(function (other) {
+              other.setAttribute('data-open', 'false');
+              var t = other.querySelector('.faq-trigger');
+              var p = other.querySelector('.faq-panel');
+              if (t) t.setAttribute('aria-expanded', 'false');
+              if (p) p.classList.add('hidden');
+            });
+            if (!currentlyOpen) {
+              item.setAttribute('data-open', 'true');
+              trigger.setAttribute('aria-expanded', 'true');
+              panel.classList.remove('hidden');
+            }
+          });
+        });
+      }
+
+      function animateHeroCounters() {
+        var countEls = Array.prototype.slice.call(document.querySelectorAll('.hero-count-num'));
+        countEls.forEach(function (el) {
+          var target = Number(el.getAttribute('data-target')) || 0;
+          var suffix = el.getAttribute('data-suffix') || '';
+          if (!target) return;
+          animateNumericLabel(el, 0, target, function (v) {
+            return String(Math.round(v)) + suffix;
+          }, 850);
+        });
+      }
+
+      function triggerHeroMotion() {
+        var heroSection = document.getElementById('home');
+        if (!heroSection) return;
+        if (reduceMotion) {
+          heroSection.classList.add('hero-section-ready');
+          return;
+        }
+        window.requestAnimationFrame(function () {
+          window.setTimeout(function () {
+            heroSection.classList.add('hero-section-ready');
+            window.setTimeout(animateHeroCounters, 360);
+          }, 120);
+        });
+      }
+
       if ('IntersectionObserver' in window) {
-        var observedIds = ['home', 'first-visit', 'cases', 'standards', 'book'];
+        var observedIds = ['home', 'first-visit', 'cases', 'standards', 'faq', 'book'];
         var spyObserver = new IntersectionObserver(
           function (entries) {
             if (homeView.classList.contains('hidden')) return;
@@ -3626,6 +4188,8 @@
         updateHeroAvailability();
         updateEmiPreview(false);
         initCaseComparisonSlider();
+        initSterilizationCycle();
+        initHomeFaqAccordion();
         updateScrollProgress();
 
         var inlineContainer = document.querySelector('[data-booking-container="inline"]');
@@ -3640,6 +4204,7 @@
         });
 
         handleRoute(true);
+        triggerHeroMotion();
       }
 
       if (document.readyState === 'loading') {
